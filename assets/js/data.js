@@ -38,7 +38,7 @@ window.PORTFOLIO = {
   },
 
   stats: [
-    { value: "3", label: { es: "Periodos en dirigencia estudiantil: Centro de Estudiantes de la Facultad (19 carreras) y TRICEL", en: "Terms in student government: Faculty Student Council (19 degree programs) and Electoral Tribunal" } },
+    { value: "3", label: { es: "Periodos en dirigencia estudiantil, cerca de estudiantes de 19 carreras: escucha, diplomacia y canalización de sus inquietudes", en: "Terms in student government, close to students from 19 degree programs: listening, diplomacy and channeling their concerns" } },
     { value: "+1 año", valueEn: "+1 year", label: { es: "De docencia y mediación (PAAU y Fundación Mustakis): comunicación, empatía y manejo de grupos", en: "Of teaching and facilitation (PAAU & Mustakis Foundation): communication, empathy and group management" } },
     { value: "auto:projects", label: { es: "Proyectos de innovación formulados y presentados en competencias", en: "Innovation projects designed and pitched in competitions" } },
     { value: "auto:certs", label: { es: "Certificaciones y cursos aprobados", en: "Certifications & courses completed" } }
@@ -143,14 +143,16 @@ window.PORTFOLIO = {
       date: { es: "May 2025 — Actualidad", en: "May 2025 — Present" },
       points: {
         es: [
-          "Delegado de Deportes y Recreación: planificación, presupuesto y ejecución de actividades deportivas para integrar a la comunidad de la facultad.",
-          "Delegado de Bienestar: apoyo a iniciativas de bienestar estudiantil de la facultad.",
-          "El Centro de Estudiantes representa a las 19 carreras de la Facultad de Ingeniería y Ciencias."
+          "Representé a estudiantes de las 19 carreras de la Facultad de Ingeniería y Ciencias, con cercanía y escucha activa de sus problemas.",
+          "Canalicé las inquietudes estudiantiles ante la facultad, buscando acuerdos con diplomacia y liderazgo.",
+          "Como Delegado de Bienestar, acompañé y orienté a compañeros en temas de bienestar estudiantil.",
+          "Como Delegado de Deportes y Recreación, organicé actividades deportivas que fortalecieron la integración de la comunidad."
         ],
         en: [
-          "Sports & Recreation Delegate: planning, budgeting and running sports activities to bring the faculty community together.",
-          "Student Welfare Delegate: supported student well-being initiatives across the faculty.",
-          "The Student Council represents all 19 degree programs of the Faculty of Engineering and Sciences."
+          "Represented students from all 19 degree programs of the Faculty of Engineering and Sciences, staying close to them and actively listening to their concerns.",
+          "Channeled student concerns to the faculty, building agreements through diplomacy and leadership.",
+          "As Student Welfare Delegate, supported and guided fellow students on well-being matters.",
+          "As Sports & Recreation Delegate, organized sports activities that strengthened community integration."
         ]
       },
       tags: []
