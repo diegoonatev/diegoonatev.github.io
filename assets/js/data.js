@@ -39,8 +39,8 @@ window.PORTFOLIO = {
 
   stats: [
     { value: "3°", label: { es: "Lugar nacional · Rally Latinoamericano de Innovación 2026", en: "National 3rd place · Latin American Innovation Rally 2026" } },
-    { value: "90", label: { es: "Estudiantes por sesión de tutoría (máximo)", en: "Students per tutoring session (max.)" } },
-    { value: "1 año", valueEn: "1 year", label: { es: "De rezago documental de prevención regularizado (Besalco)", en: "Of safety-document backlog cleared (Besalco)" } },
+    { value: "auto:projects", label: { es: "Proyectos de innovación formulados y presentados en competencias", en: "Innovation projects designed and pitched in competitions" } },
+    { value: "+1 año", valueEn: "+1 year", label: { es: "De docencia y mediación (PAAU y Fundación Mustakis): comunicación, empatía y manejo de grupos", en: "Of teaching and facilitation (PAAU & Mustakis Foundation): communication, empathy and group management" } },
     { value: "auto:certs", label: { es: "Certificaciones y cursos aprobados", en: "Certifications & courses completed" } }
   ],
 

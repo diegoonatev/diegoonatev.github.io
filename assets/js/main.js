@@ -78,7 +78,7 @@
 
   function renderStats() {
     $("#stats").innerHTML = D.stats.map((s) => {
-      let v = s.value === "auto:certs" ? String(D.certifications.length) : (lang === "en" && s.valueEn) || s.value;
+      let v = s.value === "auto:certs" ? String(D.certifications.length) : s.value === "auto:projects" ? String(D.projects.length) : (lang === "en" && s.valueEn) || s.value;
       const sup = v === "3°" ? "" : s.value === "auto:certs" ? "<sup>+</sup>" : "";
       return `<li class="reveal"><span class="stat__value" data-count="${/^\d+$/.test(v) ? v : ""}">${esc(v)}${sup}</span><span class="stat__label">${esc(t(s.label))}</span></li>`;
     }).join("");

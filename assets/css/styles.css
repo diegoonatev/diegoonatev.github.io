@@ -253,7 +253,7 @@ html[lang="es"] .ctrl--lang [data-l="es"], html[lang="en"] .ctrl--lang [data-l="
 .stats li:last-child { border-right: 0; }
 .stat__value { display: block; font-size: clamp(48px, 5.6vw, 88px); font-weight: 600; letter-spacing: -.05em; line-height: 1; }
 .stat__value sup { font-size: .4em; color: var(--accent); vertical-align: top; position: relative; top: .3em; }
-.stat__label { display: block; margin-top: 12px; color: var(--ink-2); font-size: 14px; max-width: 24ch; }
+.stat__label { display: block; margin-top: 12px; color: var(--ink-2); font-size: 14px; max-width: 30ch; }
 
 /* ------------------------------ CHIPS ------------------------------ */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
