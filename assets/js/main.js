@@ -64,7 +64,8 @@
 
     const m = D.meta;
     [["#liHero", m.linkedin], ["#liFoot", m.linkedin]].forEach(([s, h]) => ($(s).href = h));
-    $$("[data-cv], [data-cv-view]").forEach((a) => (a.href = t(m.cvPdf)));
+    $$("[data-cv]").forEach((a) => (a.href = m.cvPdf));
+    $$("[data-cv-view]").forEach((a) => (a.href = m.cvView));
     const mail = $("#mailLink");
     mail.href = "mailto:" + m.email;
     mail.textContent = m.email;
@@ -244,7 +245,7 @@
     if (matchMedia("(max-width: 800px)").matches) { window.open(src, "_blank", "noopener"); return; }
     $("#pdfTitle").textContent = title;
     $("#pdfOpen").href = src;
-    $("#pdfFrame").src = src + "#view=FitH";
+    $("#pdfFrame").src = /\.pdf$/i.test(src) ? src + "#view=FitH" : src;
     openModal($("#pdfModal"));
   }
 
@@ -274,7 +275,7 @@
     if (cvView) {
       e.preventDefault();
       track("cv-ver-" + lang, "Ver CV (" + lang + ")");
-      return openPdf(cvView.getAttribute("href"), "CV · Diego Oñate");
+      return openPdf(cvView.getAttribute("href"), t(D.ui.cvTitle));
     }
     if (e.target.closest("[data-cv]")) track("cv-descarga-" + lang, "Descarga CV (" + lang + ")");
     const cert = e.target.closest(".cert__btn[data-pdf]");

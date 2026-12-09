@@ -62,7 +62,7 @@ Propongo **una sola dirección principal** y dos alternativas, para que elijas:
 - **Rendimiento**: imágenes en WebP comprimidas, fuentes auto-hospedadas, iconos con versión fija, sin dependencias innecesarias. Meta: Lighthouse ≥ 95.
 - **Accesibilidad**: contraste AA, navegación por teclado, `prefers-reduced-motion`.
 - **CV**: PDF renombrado (`Diego-Onate-CV.pdf`) + versión imprimible desde el sitio.
-- **Orden de archivos**: `assets/img`, `assets/cv`, `assets/certificados` con nombres descriptivos (sin correos en los nombres).
+- **Orden de archivos**: `assets/img`, `assets/certificados` con nombres descriptivos (sin correos en los nombres).
 
 ---
 
@@ -94,8 +94,8 @@ La página `Certificaciones/` se mantendrá como redirección a la nueva secció
 - PDFs renombrados (sin correos en la URL), imágenes en WebP (de 2,2 MB a 0,35 MB), vista previa para LinkedIn/WhatsApp, favicon, contraste AA.
 
 **Hecho — versión 2.1**
-- CV propio en PDF (ES y EN) generado desde los mismos datos del sitio, con descarga y visor integrado.
-- Habilidades blandas con la experiencia que respalda cada una (sitio y CV).
+- CV: se mantiene el de Google Docs (formato pensado para filtros de selección), con botones "Descargar CV" y "Ver CV online" (visor integrado).
+- Habilidades blandas con la experiencia que respalda cada una.
 - Estadísticas de visitas sin cookies (GoatCounter), con eventos de descarga del CV.
 - Página 404 con el estilo del sitio, bilingüe.
 - Fuentes alojadas en el propio sitio (sin Google Fonts).
@@ -106,7 +106,6 @@ La página `Certificaciones/` se mantendrá como redirección a la nueva secció
 - Una o dos recomendaciones breves (profesor, jefe de práctica, Mustakis).
 
 **Pendiente (depende de Diego)**
-- Crear la cuenta de GoatCounter con el código `diegoonate` (ver README).
 - Certificaciones nuevas: nombre, institución, fecha, horas y PDF.
 - Confirmar datos marcados abajo.
 - Fotos o material de SafePerimeter y FirstSignal para enriquecer los casos.
