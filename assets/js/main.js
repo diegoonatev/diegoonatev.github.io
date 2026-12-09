@@ -78,7 +78,7 @@
 
   function renderStats() {
     $("#stats").innerHTML = D.stats.map((s) => {
-      let v = s.value === "auto:certs" ? String(D.certifications.length) : (lang === "en" && s.valueEn) || s.value;
+      let v = s.value === "auto:certs" ? String(D.certifications.length) : s.value === "auto:projects" ? String(D.projects.length) : (lang === "en" && s.valueEn) || s.value;
       const sup = v === "3°" ? "" : s.value === "auto:certs" ? "<sup>+</sup>" : "";
       return `<li class="reveal"><span class="stat__value" data-count="${/^\d+$/.test(v) ? v : ""}">${esc(v)}${sup}</span><span class="stat__label">${esc(t(s.label))}</span></li>`;
     }).join("");
@@ -180,11 +180,6 @@
     $("#certCount").textContent = `${String(n).padStart(2, "0")} / ${String(D.certifications.length).padStart(2, "0")} ${t(D.ui.results)}`;
   }
 
-  function renderGallery() {
-    $("#gallery").innerHTML = D.hobbies.map((h) => `
-      <figure class="g-item reveal"><img src="${h.img}" alt="${esc(t(h.label))}" loading="lazy" decoding="async"><figcaption class="mono">${esc(t(h.label))}</figcaption></figure>`).join("");
-  }
-
   function renderAll() {
     root.lang = lang;
     renderStatic();
@@ -196,7 +191,6 @@
     renderTools();
     renderCertFilters();
     renderCerts();
-    renderGallery();
     observeReveals();
   }
 
