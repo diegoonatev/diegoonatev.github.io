@@ -118,7 +118,7 @@
         </span>
       </button>`).join("");
 
-    $("#awards").innerHTML = D.awards.map((a) => `<li><strong>${esc(t(a.place))}</strong><span>${esc(t(a.event))}</span></li>`).join("");
+    $("#awards").innerHTML = D.awards.map((a) => `<li><strong>${esc(t(a.place))}</strong><span>${esc(t(a.event))}${a.url ? ` <a class="awards__link mono" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(t(D.ui.watch))} ↗</a>` : ""}</span></li>`).join("");
   }
 
   function renderTools() {

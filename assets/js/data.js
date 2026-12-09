@@ -38,7 +38,7 @@ window.PORTFOLIO = {
   },
 
   stats: [
-    { value: "3°", label: { es: "Lugar nacional · Rally Latinoamericano de Innovación", en: "National 3rd place · Latin American Innovation Rally" } },
+    { value: "3°", label: { es: "Lugar nacional · Rally Latinoamericano de Innovación 2026", en: "National 3rd place · Latin American Innovation Rally 2026" } },
     { value: "90", label: { es: "Estudiantes por sesión de tutoría (máximo)", en: "Students per tutoring session (max.)" } },
     { value: "1 año", valueEn: "1 year", label: { es: "De rezago documental de prevención regularizado (Besalco)", en: "Of safety-document backlog cleared (Besalco)" } },
     { value: "auto:certs", label: { es: "Certificaciones y cursos aprobados", en: "Certifications & courses completed" } }
@@ -139,22 +139,28 @@ window.PORTFOLIO = {
     {
       type: "liderazgo",
       org: "Centro de Estudiantes · Facultad de Ingeniería y Ciencias",
-      role: { es: "Delegado de Deportes y Recreación · 2 periodos", en: "Sports & Recreation Delegate · 2 terms" },
+      role: { es: "Delegado de Deportes y Delegado de Bienestar · 2 periodos", en: "Sports Delegate and Student Welfare Delegate · 2 terms" },
       date: { es: "May 2025 — Actualidad", en: "May 2025 — Present" },
       points: {
-        es: ["Planificación, presupuesto y ejecución de actividades deportivas para integrar a la comunidad de la facultad."],
-        en: ["Planning, budgeting and running sports activities to bring the faculty community together."]
+        es: [
+          "Delegado de Deportes y Recreación: planificación, presupuesto y ejecución de actividades deportivas para integrar a la comunidad de la facultad.",
+          "Delegado de Bienestar: apoyo a iniciativas de bienestar estudiantil de la facultad."
+        ],
+        en: [
+          "Sports & Recreation Delegate: planning, budgeting and running sports activities to bring the faculty community together.",
+          "Student Welfare Delegate: supported student well-being initiatives across the faculty."
+        ]
       },
       tags: []
     },
     {
       type: "liderazgo",
       org: "UFROMAKERS",
-      role: { es: "Co-líder", en: "Co-lead" },
-      date: { es: "Oct 2025 — Actualidad", en: "Oct 2025 — Present" },
+      role: { es: "Vicepresidente", en: "Vice President" },
+      date: { es: "Oct 2025 — 2026", en: "Oct 2025 — 2026" },
       points: {
-        es: ["Co-lidero la organización y coordino proyectos de cultura maker, innovación tecnológica y prototipado rápido."],
-        en: ["Co-lead the organization and coordinate maker-culture, tech innovation and rapid-prototyping projects."]
+        es: ["Co-lideré la agrupación y coordiné proyectos de cultura maker, innovación tecnológica y prototipado rápido."],
+        en: ["Co-led the organization and coordinated maker-culture, tech innovation and rapid-prototyping projects."]
       },
       tags: []
     },
@@ -162,9 +168,9 @@ window.PORTFOLIO = {
       type: "docencia",
       org: "Fundación Mustakis",
       role: { es: "Mediador · Programa Ciencia y Tecnología", en: "Facilitator · Science & Technology Program" },
-      date: { es: "Abr 2025 — Actualidad", en: "Apr 2025 — Present" },
+      date: { es: "Abr 2025 — 2026", en: "Apr 2025 — 2026" },
       points: {
-        es: ["Diseño y ejecución de experiencias de aprendizaje en robótica, ciencia y tecnología."],
+        es: ["Diseñé y ejecuté experiencias de aprendizaje en robótica, ciencia y tecnología."],
         en: ["Design and delivery of hands-on learning experiences in robotics, science and technology."]
       },
       tags: []
@@ -184,8 +190,8 @@ window.PORTFOLIO = {
 
   /* ------------------------------------------------------------------ */
   awards: [
-    { place: { es: "3° lugar nacional", en: "National 3rd place" }, event: { es: "Rally Latinoamericano de Innovación", en: "Latin American Innovation Rally" } },
-    { place: { es: "Finalista · 4° lugar", en: "Finalist · 4th place" }, event: { es: "Neurohack 2026 · Desafío Bluba", en: "Neurohack 2026 · Bluba challenge" } },
+    { place: { es: "3° lugar nacional", en: "National 3rd place" }, event: { es: "Rally Latinoamericano de Innovación 2026 · Equipo Fiquitos", en: "Latin American Innovation Rally 2026 · Team Fiquitos" }, url: "https://youtu.be/ACX36uWRNjY" },
+    { place: { es: "4° lugar · Finalista entre 8 equipos", en: "4th place · Finalist among 8 teams" }, event: { es: "Neurohack 2026 · Desafío Bluba", en: "Neurohack 2026 · Bluba challenge" } },
     { place: { es: "Semifinalista", en: "Semifinalist" }, event: { es: "INNSPIRA Araucanía", en: "INNSPIRA Araucanía" } },
     { place: { es: "Organizador y expositor", en: "Organizer & speaker" }, event: { es: "Congreso CEGID · CUVI", en: "CEGID Congress · CUVI" } }
   ],
@@ -195,7 +201,7 @@ window.PORTFOLIO = {
       id: "firstsignal",
       title: "FirstSignal",
       subtitle: { es: "IA preventiva para crisis sensoriales en niños con TEA", en: "Preventive AI for sensory crises in autistic children" },
-      badge: { es: "Finalista · Neurohack 2026", en: "Finalist · Neurohack 2026" },
+      badge: { es: "4° lugar · Neurohack 2026", en: "4th place · Neurohack 2026" },
       tags: ["Machine Learning", "XGBoost", { es: "Salud digital", en: "Digital health" }],
       problem: {
         es: "El seguimiento del neurodesarrollo en niños con TEA es pasivo (diario de síntomas). Las familias no saben qué factor de la rutina detonará una crisis sensorial y los terapeutas reciben la información cuando ya es tarde para prevenirla.",
@@ -338,6 +344,7 @@ window.PORTFOLIO = {
     filters: { all: { es: "Todas", en: "All" }, industria: { es: "Experiencia laboral", en: "Work experience" }, docencia: { es: "Docencia", en: "Teaching" }, liderazgo: { es: "Liderazgo estudiantil", en: "Student leadership" }, formacion: { es: "Formación académica", en: "Education" } },
     awardsTitle: { es: "Reconocimientos", en: "Recognition" },
     caseCta: { es: "Ver detalle", en: "View details" },
+    watch: { es: "Ver video", en: "Watch video" },
     problem: { es: "Problema", en: "Problem" },
     solution: { es: "Solución", en: "Solution" },
     edge: { es: "Propuesta de valor", en: "Value proposition" },

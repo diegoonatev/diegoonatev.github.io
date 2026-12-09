@@ -99,9 +99,8 @@ La página `Certificaciones/` se mantendrá como redirección a la nueva secció
 - Fotos o material de SafePerimeter y FirstSignal para enriquecer los casos.
 
 **Datos por confirmar**
-- Rally Latinoamericano de Innovación: año y proyecto con el que obtuviste el 3° lugar.
-- Neurohack / Bluba: ¿"finalista" y "4° lugar" son el mismo resultado?
-- Centro de Estudiantes: cargo y fechas del primer periodo.
-- Fundación Mustakis y CUVI: ¿siguen vigentes?
+- Rally Latinoamericano de Innovación 2026 (equipo Fiquitos): nombre y descripción del proyecto, para agregarlo como ficha.
+- Centro de Estudiantes: años de cada periodo (Deportes y Bienestar) y si sigues en el cargo.
+- Mes de término en Fundación Mustakis y como vicepresidente de UFROMAKERS (hoy dice "2026").
 - Intercambio en Jaén: semestre y año.
 - CEGID: fecha y tema de tu presentación.
