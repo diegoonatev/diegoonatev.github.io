@@ -78,3 +78,29 @@ Propongo **una sola dirección principal** y dos alternativas, para que elijas:
 | 5. Pulido y publicación | Optimización de imágenes, SEO/Open Graph, pruebas en móvil, revisión final contigo y publicación en GitHub Pages | Fase 4 |
 
 La página `Certificaciones/` se mantendrá como redirección a la nueva sección para que los links antiguos no se rompan.
+
+---
+
+## 6. Estado (diciembre 2026)
+
+**Hecho — versión 2.0**
+- Dirección visual A (editorial técnico) aplicada, con modo claro/oscuro y versión ES/EN.
+- Página única con 7 secciones; `Certificaciones/` redirige a la nueva sección.
+- Contenido separado en `assets/js/data.js` (ver README para actualizar).
+- 14 certificaciones unificadas, con buscador, filtros y visor de PDF; se sumó el curso de BIG school que no aparecía.
+- Software actualizado (SAP S/4HANA, Aconex, Navisworks, MS Project, Figma, Canva, Copilot) marcando uso profesional o académico.
+- Nuevos logros: 3° lugar nacional Rally Latinoamericano de Innovación, congreso CEGID, 2 periodos en el Centro de Estudiantes, intercambio en la Universidad de Jaén.
+- PDFs renombrados (sin correos en la URL), imágenes en WebP (de 2,2 MB a 0,35 MB), vista previa para LinkedIn/WhatsApp, favicon, contraste AA.
+
+**Pendiente (depende de Diego)**
+- Certificaciones nuevas: nombre, institución, fecha, horas y PDF.
+- Confirmar datos marcados abajo.
+- Fotos o material de SafePerimeter y FirstSignal para enriquecer los casos.
+
+**Datos por confirmar**
+- Rally Latinoamericano de Innovación: año y proyecto con el que obtuviste el 3° lugar.
+- Neurohack / Bluba: ¿"finalista" y "4° lugar" son el mismo resultado?
+- Centro de Estudiantes: cargo y fechas del primer periodo.
+- Fundación Mustakis y CUVI: ¿siguen vigentes?
+- Intercambio en Jaén: semestre y año.
+- CEGID: fecha y tema de tu presentación.

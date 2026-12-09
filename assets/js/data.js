@@ -1,0 +1,362 @@
+/* =====================================================================
+   CONTENIDO DEL PORTAFOLIO — edita SOLO este archivo para actualizar.
+   Cada texto tiene versión { es: "...", en: "..." }.
+   - Nueva certificación: agrega un bloque en `certifications`
+     y deja el PDF en assets/certificados/.
+   - Nueva experiencia: agrega un bloque en `experience`.
+   ===================================================================== */
+
+window.PORTFOLIO = {
+  meta: {
+    name: "Diego Oñate",
+    fullName: "Diego Alfonso Oñate Vallejos",
+    email: "d.onate06@ufromail.cl",
+    linkedin: "https://www.linkedin.com/in/diego-o%C3%B1ate",
+    cvPdf: "https://docs.google.com/document/d/12oMtW12oNcIXESputu2PM4OSS2scAG0S/export?format=pdf",
+    cvView: "https://docs.google.com/document/d/12oMtW12oNcIXESputu2PM4OSS2scAG0S/preview",
+    location: { es: "Temuco, Chile", en: "Temuco, Chile" },
+    updated: { es: "Diciembre 2026", en: "December 2026" }
+  },
+
+  /* ------------------------------------------------------------------ */
+  hero: {
+    role: {
+      es: "Ingeniería Civil Industrial · Operaciones, control de proyectos y datos",
+      en: "Industrial Engineering · Operations, project control & data"
+    },
+    status: { es: "Buscando práctica profesional", en: "Open to internship opportunities" },
+    exchange: { es: "Próximo intercambio · Universidad de Jaén, España", en: "Upcoming exchange · University of Jaén, Spain" },
+    quote: {
+      es: "Sinergia entre eficiencia de procesos y liderazgo humano.",
+      en: "Synergy between process efficiency and human leadership."
+    }
+  },
+
+  about: {
+    es: "Estudiante de último año de Ingeniería Civil Industrial en la Universidad de La Frontera. Tengo experiencia en terreno en oficina técnica y control documental para proyectos mineros y químicos, y combino análisis de datos (Python, SQL, Power BI) con liderazgo de equipos en organizaciones estudiantiles e industriales. Busco una práctica en operaciones, control de proyectos o gestión de procesos.",
+    en: "Final-year Industrial Engineering student at Universidad de La Frontera. I have on-site experience in technical office and document control for mining and chemical projects, and I combine data analysis (Python, SQL, Power BI) with team leadership in student and industrial organizations. I am looking for an internship in operations, project control or process management."
+  },
+
+  stats: [
+    { value: "3°", label: { es: "Lugar nacional · Rally Latinoamericano de Innovación", en: "National 3rd place · Latin American Innovation Rally" } },
+    { value: "90", label: { es: "Estudiantes en una sola sesión de tutoría", en: "Students in a single tutoring session" } },
+    { value: "1 año", valueEn: "1 year", label: { es: "De rezago documental eliminado en prevención (Besalco)", en: "Of safety-document backlog cleared (Besalco)" } },
+    { value: "auto:certs", label: { es: "Certificaciones y cursos completados", en: "Certifications & courses completed" } }
+  ],
+
+  /* ------------------------------------------------------------------
+     type: industria | docencia | liderazgo | formacion
+     ------------------------------------------------------------------ */
+  experience: [
+    {
+      type: "formacion",
+      org: "Universidad de Jaén · España",
+      role: { es: "Semestre de intercambio académico", en: "Academic exchange semester" },
+      date: { es: "Próximamente", en: "Upcoming" },
+      points: {
+        es: ["Semestre de movilidad internacional como parte de mi último año de carrera."],
+        en: ["International mobility semester as part of my final year."]
+      },
+      tags: []
+    },
+    {
+      type: "industria",
+      org: "Besalco Montajes S.A.",
+      role: { es: "Asistente de Oficina Técnica · Práctica", en: "Technical Office Assistant · Internship" },
+      date: { es: "Ene 2026 — Mar 2026", en: "Jan 2026 — Mar 2026" },
+      context: { es: "Proyecto de Adaptación Operacional, Minera Los Pelambres", en: "Operational Adaptation Project, Los Pelambres mine" },
+      points: {
+        es: [
+          "Apoyé la planificación y el control diario del avance de obra.",
+          "Administré la documentación del proyecto en Aconex y segmenté modelos 3D en Navisworks.",
+          "Registré reportes de prevención de riesgos en SAP S/4HANA y eliminé 1 año de rezago documental."
+        ],
+        en: [
+          "Supported planning and daily progress control of construction works.",
+          "Managed project documentation in Aconex and segmented 3D models in Navisworks.",
+          "Logged risk-prevention reports in SAP S/4HANA, clearing a one-year document backlog."
+        ]
+      },
+      tags: ["SAP S/4HANA", "Aconex", "Navisworks", "MS Project"]
+    },
+    {
+      type: "docencia",
+      org: "Universidad de La Frontera",
+      role: { es: "Tutor Académico de Matemáticas (PAAU-PACE)", en: "Mathematics Tutor (PAAU-PACE)" },
+      date: { es: "Abr 2025 — Ago 2026", en: "Apr 2025 — Aug 2026" },
+      points: {
+        es: [
+          "Planifiqué y dicté cátedras y talleres de nivelación en Cálculo Diferencial, Precálculo e Introducción al Álgebra.",
+          "Sesiones de hasta 90 estudiantes de la Facultad de Ingeniería y Ciencias."
+        ],
+        en: [
+          "Planned and taught remedial lectures and workshops in Differential Calculus, Precalculus and Introductory Algebra.",
+          "Sessions of up to 90 students from the Faculty of Engineering and Sciences."
+        ]
+      },
+      tags: []
+    },
+    {
+      type: "formacion",
+      org: "Universidad de La Frontera",
+      role: { es: "Minor en Análisis de Datos", en: "Minor in Data Analytics" },
+      date: { es: "En curso", en: "In progress" },
+      points: {
+        es: ["Extracción, procesamiento y visualización de datos para la toma de decisiones."],
+        en: ["Data extraction, processing and visualization for decision-making."]
+      },
+      tags: ["Python", "SQL", "Power BI"]
+    },
+    {
+      type: "industria",
+      org: "Vopexa Ltda. · Proyecto SQM",
+      role: { es: "Secretario Técnico · Mecánica-Piping", en: "Technical Secretary · Mechanical-Piping" },
+      date: { es: "Ene 2023 — Feb 2023", en: "Jan 2023 — Feb 2023" },
+      context: { es: "Planta Química de Litio Carmen", en: "Carmen Lithium Chemical Plant" },
+      points: {
+        es: ["Modernicé el sistema de protocolización y control documental migrándolo a la nube, con trazabilidad en tiempo real."],
+        en: ["Modernized the protocol and document-control system by moving it to the cloud, enabling real-time traceability."]
+      },
+      tags: ["Control documental", "Excel"]
+    },
+    {
+      type: "liderazgo",
+      org: "Capítulos Universitarios de Vinculación Industrial (CUVI)",
+      role: { es: "Coordinador de Innovación y Tecnología", en: "Innovation & Technology Coordinator" },
+      date: { es: "Mar 2025 — Actualidad", en: "Mar 2025 — Present" },
+      points: {
+        es: [
+          "Dirijo las iniciativas tecnológicas y articulo alianzas entre la industria regional y los estudiantes de ingeniería.",
+          "Organicé el congreso CEGID y participé como expositor."
+        ],
+        en: [
+          "Lead technology initiatives and build partnerships between regional industry and engineering students.",
+          "Organized the CEGID congress and took part as a speaker."
+        ]
+      },
+      tags: []
+    },
+    {
+      type: "liderazgo",
+      org: "Centro de Estudiantes · Facultad de Ingeniería y Ciencias",
+      role: { es: "Delegado de Deportes y Recreación · 2 periodos", en: "Sports & Recreation Delegate · 2 terms" },
+      date: { es: "May 2025 — Actualidad", en: "May 2025 — Present" },
+      points: {
+        es: ["Planificación, presupuesto y ejecución de actividades deportivas para integrar a la comunidad de la facultad."],
+        en: ["Planning, budgeting and running sports activities to bring the faculty community together."]
+      },
+      tags: []
+    },
+    {
+      type: "liderazgo",
+      org: "UFROMAKERS",
+      role: { es: "Co-líder estratégico", en: "Strategic co-lead" },
+      date: { es: "Oct 2025 — Actualidad", en: "Oct 2025 — Present" },
+      points: {
+        es: ["Co-lidero la organización y coordino proyectos de cultura maker, innovación tecnológica y prototipado rápido."],
+        en: ["Co-lead the organization and coordinate maker-culture, tech innovation and rapid-prototyping projects."]
+      },
+      tags: []
+    },
+    {
+      type: "docencia",
+      org: "Fundación Mustakis",
+      role: { es: "Mediador · Programa Ciencia y Tecnología", en: "Facilitator · Science & Technology Program" },
+      date: { es: "Abr 2025 — Actualidad", en: "Apr 2025 — Present" },
+      points: {
+        es: ["Diseño y ejecución de experiencias de aprendizaje en robótica, ciencia y tecnología."],
+        en: ["Design and delivery of hands-on learning experiences in robotics, science and technology."]
+      },
+      tags: []
+    },
+    {
+      type: "liderazgo",
+      org: "TRICEL · Ingeniería Civil Industrial",
+      role: { es: "Secretario General del Tribunal Calificador Electoral", en: "Secretary General, Electoral Tribunal" },
+      date: { es: "Sep 2025 — Oct 2025", en: "Sep 2025 — Oct 2025" },
+      points: {
+        es: ["Velé por la transparencia del proceso eleccionario: validación documental y redacción de actas oficiales."],
+        en: ["Ensured a transparent election process: document validation and drafting of official minutes."]
+      },
+      tags: []
+    }
+  ],
+
+  /* ------------------------------------------------------------------ */
+  awards: [
+    { place: { es: "3° lugar nacional", en: "National 3rd place" }, event: { es: "Rally Latinoamericano de Innovación", en: "Latin American Innovation Rally" } },
+    { place: { es: "Finalista · 4° lugar", en: "Finalist · 4th place" }, event: { es: "Neurohack 2026 · Desafío Bluba", en: "Neurohack 2026 · Bluba challenge" } },
+    { place: { es: "Semifinalista", en: "Semifinalist" }, event: { es: "INNSPIRA Araucanía", en: "INNSPIRA Araucanía" } },
+    { place: { es: "Organizador y expositor", en: "Organizer & speaker" }, event: { es: "Congreso CEGID · CUVI", en: "CEGID Congress · CUVI" } }
+  ],
+
+  projects: [
+    {
+      id: "firstsignal",
+      title: "FirstSignal",
+      subtitle: { es: "IA preventiva para crisis sensoriales en niños con TEA", en: "Preventive AI for sensory crises in autistic children" },
+      badge: { es: "Finalista · Neurohack 2026", en: "Finalist · Neurohack 2026" },
+      tags: ["Machine Learning", "XGBoost", { es: "Salud digital", en: "Digital health" }],
+      problem: {
+        es: "El seguimiento del neurodesarrollo en niños con TEA es pasivo (diario de síntomas). Las familias no saben qué factor de la rutina detonará una crisis sensorial y los terapeutas reciben la información cuando ya es tarde para prevenirla.",
+        en: "Neurodevelopment tracking in autistic children is passive (symptom logs). Families don't know which routine factor will trigger a sensory crisis, and therapists get the information too late to prevent it."
+      },
+      solution: {
+        es: "Un ecosistema clínico proactivo: con datos de rutina diaria (sueño, pantallas, interrupciones, estado gastrointestinal) capturados por wearables y cuidadores, el sistema calcula en tiempo real la probabilidad de desregulación y emite alertas tempranas.",
+        en: "A proactive clinical ecosystem: using daily-routine data (sleep, screens, interruptions, gut state) from wearables and caregivers, the system estimates the real-time probability of dysregulation and sends early alerts."
+      },
+      edge: {
+        es: "Personalización clínica: un motor predictivo de 4 modelos XGBoost independientes, uno por perfil sensorial (hiporreactivo, hipersensible, evitador, buscador), basado en el modelo de Dunn.",
+        en: "Clinical personalization: a predictive engine of 4 independent XGBoost models, one per sensory profile (low registration, sensitive, avoider, seeker), based on Dunn's model."
+      },
+      skills: { es: ["Machine Learning", "Datos sintéticos", "Arquitectura de API", "Integración clínica"], en: ["Machine Learning", "Synthetic data", "API architecture", "Clinical integration"] }
+    },
+    {
+      id: "safeperimeter",
+      title: "SafePerimeter IoT",
+      subtitle: { es: "Alerta temprana para cuadrillas que trabajan junto al tráfico", en: "Early warning for road crews working next to traffic" },
+      badge: { es: "Semifinalista · INNSPIRA Araucanía", en: "Semifinalist · INNSPIRA Araucanía" },
+      tags: [{ es: "Hardware IoT", en: "IoT hardware" }, { es: "Seguridad vial", en: "Road safety" }, "B2B"],
+      problem: {
+        es: "Más del 70% de las muertes laborales en Chile están vinculadas a siniestros viales. Las cuadrillas trabajan de espaldas al tráfico, ensordecidas por maquinaria, y dependen de conos que solo advierten cuando el impacto es inminente.",
+        en: "Over 70% of occupational deaths in Chile are linked to road accidents. Crews work with their backs to traffic, deafened by machinery, relying on cones that only warn when impact is imminent."
+      },
+      solution: {
+        es: "Una red de conos inteligentes con radar y acelerómetros: al detectar una invasión de berma a alta velocidad, envía una alerta háptica y sonora al wearable del operario en menos de 50 ms, dándole 3 a 5 segundos para reaccionar.",
+        en: "A network of smart cones with radar and accelerometers: when a vehicle invades the shoulder at speed, it sends a haptic and audible alert to the worker's wearable in under 50 ms, giving 3–5 seconds to react."
+      },
+      edge: {
+        es: "Funciona de forma autónoma y 100% fuera de línea por radiofrecuencia, sin depender de la red celular rural, y cuesta cerca de $1,2M CLP frente a los >$4,5M CLP de un camión atenuador.",
+        en: "Runs autonomously and fully offline over radio frequency, with no reliance on rural cell coverage, and costs about CLP $1.2M versus >CLP $4.5M for a crash-cushion truck."
+      },
+      skills: { es: ["Ingeniería de seguridad", "Comunicaciones RF", "Modelo de negocio B2B", "Microcontroladores"], en: ["Safety engineering", "RF communications", "B2B business model", "Microcontrollers"] }
+    }
+  ],
+
+  /* ------------------------------------------------------------------
+     context: "pro" = usado en práctica/trabajo · "acad" = universidad
+     ------------------------------------------------------------------ */
+  tools: [
+    {
+      group: { es: "Datos y análisis", en: "Data & analytics" },
+      items: [
+        { name: "Python", note: { es: "pandas · NumPy · Matplotlib", en: "pandas · NumPy · Matplotlib" }, context: "acad" },
+        { name: "SQL", context: "acad" },
+        { name: "Power BI", note: { es: "Dashboards", en: "Dashboards" }, context: "acad" },
+        { name: "Excel", note: { es: "Avanzado", en: "Advanced" }, context: "pro" }
+      ]
+    },
+    {
+      group: { es: "Gestión de proyectos y construcción", en: "Project & construction management" },
+      items: [
+        { name: "SAP S/4HANA", note: { es: "Reportes de prevención de riesgos", en: "Risk-prevention reporting" }, context: "pro" },
+        { name: "Aconex", note: { es: "Control documental", en: "Document control" }, context: "pro" },
+        { name: "Navisworks", note: { es: "Segmentación de modelos 3D", en: "3D model segmentation" }, context: "pro" },
+        { name: "MS Project", note: { es: "Planificación", en: "Scheduling" }, context: "pro" }
+      ]
+    },
+    {
+      group: { es: "Optimización y procesos", en: "Optimization & processes" },
+      items: [
+        { name: "IBM CPLEX", note: { es: "Modelos de optimización", en: "Optimization models" }, context: "acad" },
+        { name: "Bizagi", note: { es: "Modelado BPMN", en: "BPMN modeling" }, context: "acad" }
+      ]
+    },
+    {
+      group: { es: "Diseño y comunicación", en: "Design & communication" },
+      items: [
+        { name: "Figma", note: { es: "Identidad visual", en: "Visual identity" }, context: "acad" },
+        { name: "Canva", note: { es: "Presentaciones", en: "Presentations" }, context: "acad" },
+        { name: "Microsoft Copilot", note: { es: "IA aplicada a productividad", en: "AI for productivity" }, context: "acad" }
+      ]
+    }
+  ],
+
+  /* ------------------------------------------------------------------
+     cat: ia | datos | gestion
+     date: AAAA-MM-DD (o AAAA-MM) — se usa para ordenar
+     pdf: ruta al archivo o null si no hay
+     ------------------------------------------------------------------ */
+  certifications: [
+    { title: { es: "Curso de Iniciación al Desarrollo con IA", en: "Introduction to AI-Assisted Development" }, issuer: "BIG school", date: "2025-12-24", hours: "6 h", cat: "ia", pdf: "assets/certificados/bigschool-desarrollo-con-ia.pdf" },
+    { title: { es: "Introducción a la Ciencia de Datos", en: "Introduction to Data Science" }, issuer: "Santander Open Academy", date: "2025-12-11", hours: "6 h", cat: "datos", pdf: "assets/certificados/santander-ciencia-de-datos.pdf" },
+    { title: { es: "Gestión efectiva de proyectos y equipos", en: "Effective Project and Team Management" }, issuer: "Santander Open Academy", date: "2025-09-29", hours: "8 h", cat: "gestion", pdf: "assets/certificados/santander-gestion-proyectos-equipos.pdf" },
+    { title: { es: "Google: Inteligencia Artificial y productividad", en: "Google: AI and Productivity" }, issuer: "Santander Open Academy", date: "2025-09-25", hours: "2 h", cat: "ia", pdf: "assets/certificados/santander-google-ia-productividad.pdf" },
+    { title: { es: "Business Implications of AI: A Nano-course", en: "Business Implications of AI: A Nano-course" }, issuer: "Coursera · EIT Digital", date: "2025-09-21", cat: "ia", pdf: "assets/certificados/coursera-business-implications-ai.pdf" },
+    { title: { es: "Introduction to Generative AI", en: "Introduction to Generative AI" }, issuer: "Coursera · Google Cloud", date: "2025-09-19", cat: "ia", pdf: "assets/certificados/coursera-intro-generative-ai.pdf" },
+    { title: { es: "Desarrolla tus habilidades de productividad con IA generativa (Microsoft y LinkedIn)", en: "Build Your Generative AI Productivity Skills (Microsoft & LinkedIn)" }, issuer: "LinkedIn Learning", date: "2025-04-18", hours: "3 h 42 min", cat: "datos", pdf: "assets/certificados/linkedin-productividad-ia-generativa.pdf" },
+    { title: { es: "Excel y Copilot: análisis de datos asistido por IA", en: "Excel and Copilot: AI-Assisted Data Analysis" }, issuer: "LinkedIn Learning", date: "2025-04-18", hours: "44 min", cat: "datos", pdf: "assets/certificados/linkedin-excel-copilot.pdf" },
+    { title: { es: "Copilot en PowerPoint: crea presentaciones impactantes", en: "Copilot in PowerPoint: Create Impactful Presentations" }, issuer: "LinkedIn Learning", date: "2025-04-18", hours: "45 min", cat: "datos", pdf: "assets/certificados/linkedin-copilot-powerpoint.pdf" },
+    { title: { es: "Prompt Engineering: aprende a hablar con una IA generativa", en: "Prompt Engineering: How to Talk to Generative AI" }, issuer: "LinkedIn Learning", date: "2025-03-22", hours: "54 min", cat: "ia", pdf: "assets/certificados/linkedin-prompt-engineering.pdf" },
+    { title: { es: "IA generativa para profesionales creativos: oportunidades, retos y ética", en: "Generative AI for Creative Professionals: Opportunities, Challenges & Ethics" }, issuer: "LinkedIn Learning", date: "2025-03-22", hours: "49 min", cat: "ia", pdf: "assets/certificados/linkedin-ia-profesionales-creativos.pdf" },
+    { title: { es: "Trucos de productividad con IA para reimaginar tu jornada", en: "AI Productivity Hacks to Reimagine Your Workday" }, issuer: "LinkedIn Learning", date: "2025-03-22", hours: "28 min", cat: "datos", pdf: "assets/certificados/linkedin-trucos-productividad-ia.pdf" },
+    { title: { es: "Prepárate para tu futuro profesional", en: "Get Ready for Your Professional Future" }, issuer: "Universidad de La Frontera", date: "2024-12", cat: "gestion", pdf: null },
+    { title: { es: "Inducción en gestión de riesgos 2023", en: "Risk Management Induction 2023" }, issuer: "SQM", date: "2023-01", cat: "gestion", pdf: null }
+  ],
+
+  certCategories: {
+    ia: { es: "IA y generativa", en: "AI & generative" },
+    datos: { es: "Datos y productividad", en: "Data & productivity" },
+    gestion: { es: "Gestión y seguridad", en: "Management & safety" }
+  },
+
+  hobbies: [
+    { img: "assets/img/hobby-deporte.webp", label: { es: "Deporte en equipo", en: "Team sports" } },
+    { img: "assets/img/hobby-vinculacion.webp", label: { es: "Vinculación con la industria", en: "Industry outreach" } },
+    { img: "assets/img/hobby-arte.webp", label: { es: "Dibujo", en: "Drawing" } },
+    { img: "assets/img/hobby-lectura.webp", label: { es: "Lectura científica", en: "Science reading" } },
+    { img: "assets/img/hobby-gym.webp", label: { es: "Entrenamiento", en: "Training" } }
+  ],
+
+  /* Textos fijos de la interfaz */
+  ui: {
+    nav: { es: ["Perfil", "Trayectoria", "Proyectos", "Herramientas", "Certificaciones", "Contacto"], en: ["Profile", "Journey", "Projects", "Tools", "Certifications", "Contact"] },
+    cv: { es: "CV", en: "CV" },
+    downloadCv: { es: "Descargar CV", en: "Download CV" },
+    viewCv: { es: "Ver CV online", en: "View CV online" },
+    contact: { es: "Contactar", en: "Get in touch" },
+    hello: { es: "Hola, soy", en: "Hi, I'm" },
+    sec: {
+      about: { es: "Perfil", en: "Profile" },
+      exp: { es: "Trayectoria", en: "Journey" },
+      projects: { es: "Proyectos y logros", en: "Projects & awards" },
+      tools: { es: "Herramientas", en: "Toolkit" },
+      certs: { es: "Certificaciones", en: "Certifications" },
+      life: { es: "Fuera del aula", en: "Beyond the classroom" },
+      contact: { es: "Contacto", en: "Contact" }
+    },
+    expTitle: { es: "Industria, aula y <em>liderazgo</em>.", en: "Industry, classroom and <em>leadership</em>." },
+    projTitle: { es: "Ideas que <em>compiten</em>.", en: "Ideas that <em>compete</em>." },
+    toolsTitle: { es: "Lo que uso para <em>resolver</em>.", en: "What I use to <em>solve</em>." },
+    certsTitle: { es: "Aprendizaje <em>continuo</em>.", en: "Continuous <em>learning</em>." },
+    lifeTitle: { es: "Lo que me <em>mueve</em>.", en: "What <em>drives</em> me." },
+    contactTitle: { es: "Hablemos<em>.</em>", en: "Let's talk<em>.</em>" },
+    contactText: {
+      es: "¿Tienes una práctica en operaciones, control de proyectos o gestión de procesos? Escríbeme.",
+      en: "Have an internship in operations, project control or process management? Write to me."
+    },
+    filters: { all: { es: "Todo", en: "All" }, industria: { es: "Industria", en: "Industry" }, docencia: { es: "Docencia", en: "Teaching" }, liderazgo: { es: "Liderazgo", en: "Leadership" }, formacion: { es: "Formación", en: "Education" } },
+    awardsTitle: { es: "Reconocimientos", en: "Recognition" },
+    caseCta: { es: "Ver caso", en: "View case" },
+    problem: { es: "El problema", en: "The problem" },
+    solution: { es: "La solución", en: "The solution" },
+    edge: { es: "El diferencial", en: "The edge" },
+    skillsApplied: { es: "Competencias aplicadas", en: "Applied skills" },
+    ctxPro: { es: "Uso profesional", en: "Professional use" },
+    ctxAcad: { es: "Uso académico", en: "Academic use" },
+    search: { es: "Buscar curso o institución…", en: "Search course or issuer…" },
+    view: { es: "Ver", en: "View" },
+    onRequest: { es: "A solicitud", en: "On request" },
+    noResults: { es: "Sin resultados para esa búsqueda.", en: "No results for that search." },
+    results: { es: "resultados", en: "results" },
+    copy: { es: "Copiar correo", en: "Copy email" },
+    copied: { es: "Copiado ✓", en: "Copied ✓" },
+    updated: { es: "Última actualización", en: "Last updated" },
+    close: { es: "Cerrar", en: "Close" },
+    openNew: { es: "Abrir en pestaña nueva", en: "Open in new tab" },
+    marquee: {
+      es: ["Control de proyectos", "Análisis de datos", "Gestión de procesos", "Liderazgo", "Innovación", "Prevención de riesgos", "Optimización"],
+      en: ["Project control", "Data analysis", "Process management", "Leadership", "Innovation", "Risk prevention", "Optimization"]
+    }
+  }
+};
