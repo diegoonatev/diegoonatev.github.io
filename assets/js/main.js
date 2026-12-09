@@ -63,24 +63,22 @@
     document.title = lang === "es" ? "Diego Oñate — Ingeniería Civil Industrial" : "Diego Oñate — Industrial Engineering";
 
     const m = D.meta;
-    [["#cvTop", m.cvPdf], ["#cvHero", m.cvPdf], ["#cvFoot", m.cvView], ["#liHero", m.linkedin], ["#liFoot", m.linkedin]]
-      .forEach(([s, h]) => ($(s).href = h));
+    [["#liHero", m.linkedin], ["#liFoot", m.linkedin]].forEach(([s, h]) => ($(s).href = h));
+    $$("[data-cv], [data-cv-view]").forEach((a) => (a.href = t(m.cvPdf)));
     const mail = $("#mailLink");
     mail.href = "mailto:" + m.email;
     mail.textContent = m.email;
   }
 
-  function renderMarquee() {
-    const words = D.ui.marquee[lang];
-    const html = words.map((w) => `<span>${esc(w)}</span>`).join("");
-    $("#marquee").innerHTML = html + html + html + html;
+  function renderAreas() {
+    $("#areas").innerHTML = D.ui.areas[lang].map((w, i) => `<li class="reveal" style="--d:${i * 0.06}s">${esc(w)}</li>`).join("");
   }
 
   function renderStats() {
-    $("#stats").innerHTML = D.stats.map((s) => {
+    $("#stats").innerHTML = D.stats.map((s, i) => {
       let v = s.value === "auto:certs" ? String(D.certifications.length) : s.value === "auto:projects" ? String(D.projects.length) : (lang === "en" && s.valueEn) || s.value;
       const sup = v === "3°" ? "" : s.value === "auto:certs" ? "<sup>+</sup>" : "";
-      return `<li class="reveal"><span class="stat__value" data-count="${/^\d+$/.test(v) ? v : ""}">${esc(v)}${sup}</span><span class="stat__label">${esc(t(s.label))}</span></li>`;
+      return `<li class="reveal" style="--d:${i * 0.08}s"><span class="stat__value" data-count="${/^\d+$/.test(v) ? v : ""}">${esc(v)}${sup}</span><span class="stat__label">${esc(t(s.label))}</span></li>`;
     }).join("");
   }
 
@@ -96,7 +94,7 @@
     $("#timeline").innerHTML = D.experience.map((e, i) => {
       const pts = (e.points[lang] || []).map((p) => `<li>${esc(p)}</li>`).join("");
       const tags = (e.tags || []).map((g) => `<span class="tag">${esc(t(g))}</span>`).join("");
-      return `<li class="tl reveal" data-type="${e.type}" ${expFilter !== "all" && expFilter !== e.type ? "hidden" : ""}>
+      return `<li class="tl reveal" style="--d:${(i % 4) * 0.05}s" data-type="${e.type}" ${expFilter !== "all" && expFilter !== e.type ? "hidden" : ""}>
         <div class="tl__date mono">${esc(t(e.date))}<span class="tl__type">${esc(t(D.ui.filters[e.type]))}</span></div>
         <div>
           <h3 class="tl__role">${esc(t(e.role))}</h3>
@@ -114,7 +112,7 @@
 
   function renderProjects() {
     $("#projects").innerHTML = D.projects.map((p, i) => `
-      <button type="button" class="proj reveal" data-proj="${p.id}">
+      <button type="button" class="proj reveal" style="--d:${i * 0.1}s" data-proj="${p.id}">
         <span class="proj__num"><span>${String(i + 1).padStart(2, "0")} / ${String(D.projects.length).padStart(2, "0")}</span><span class="proj__badge">${esc(t(p.badge))}</span></span>
         <span class="proj__art">${ART[p.id] || ""}</span>
         <span class="proj__title">${esc(p.title)}</span>
@@ -129,8 +127,8 @@
   }
 
   function renderTools() {
-    $("#tools").innerHTML = D.tools.map((g) => `
-      <div class="tool-group reveal">
+    $("#tools").innerHTML = D.tools.map((g, i) => `
+      <div class="tool-group reveal" style="--d:${i * 0.08}s">
         <h3 class="mono">${esc(t(g.group))}</h3>
         <ul>${g.items.map((it) => `
           <li class="tool">
@@ -140,6 +138,15 @@
           </li>`).join("")}
         </ul>
       </div>`).join("");
+  }
+
+  function renderSoft() {
+    $("#soft").innerHTML = D.softSkills.map((k, i) => `
+      <li class="soft__item reveal" style="--d:${(i % 3) * 0.08}s">
+        <span class="soft__n mono">${String(i + 1).padStart(2, "0")}</span>
+        <strong>${esc(t(k.name))}</strong>
+        <p>${esc(t(k.proof))}</p>
+      </li>`).join("");
   }
 
   const sortedCerts = () => D.certifications.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -183,12 +190,13 @@
   function renderAll() {
     root.lang = lang;
     renderStatic();
-    renderMarquee();
+    renderAreas();
     renderStats();
     renderExpFilters();
     renderTimeline();
     renderProjects();
     renderTools();
+    renderSoft();
     renderCertFilters();
     renderCerts();
     observeReveals();
@@ -226,6 +234,11 @@
     openModal($("#caseModal"));
   }
 
+  /* Evento en GoatCounter (si el script cargó; un bloqueador lo impide sin romper nada) */
+  function track(path, title) {
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true });
+  }
+
   function openPdf(src, title) {
     // En móviles los PDF embebidos suelen fallar: se abren en pestaña nueva
     if (matchMedia("(max-width: 800px)").matches) { window.open(src, "_blank", "noopener"); return; }
@@ -257,6 +270,13 @@
       applyCertFilter();
       return;
     }
+    const cvView = e.target.closest("[data-cv-view]");
+    if (cvView) {
+      e.preventDefault();
+      track("cv-ver-" + lang, "Ver CV (" + lang + ")");
+      return openPdf(cvView.getAttribute("href"), "CV · Diego Oñate");
+    }
+    if (e.target.closest("[data-cv]")) track("cv-descarga-" + lang, "Descarga CV (" + lang + ")");
     const cert = e.target.closest(".cert__btn[data-pdf]");
     if (cert) return openPdf(cert.dataset.pdf, cert.dataset.title);
     const proj = e.target.closest(".proj");
@@ -275,7 +295,7 @@
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     localStorage.setItem("theme", next);
-    $('meta[name="theme-color"]').content = next === "dark" ? "#0E0E14" : "#FFFFFF";
+    $('meta[name="theme-color"]').content = next === "dark" ? "#0B1210" : "#FFFFFF";
   });
 
   const menuBtn = $("#menuBtn"), nav = $(".topnav");
@@ -297,13 +317,29 @@
   /* ------------------------- Header al hacer scroll ------------------------- */
   const bar = $("#topbar");
   const navLinks = $$(".topnav a");
-  let lastY = 0;
-  addEventListener("scroll", () => {
+  const progress = $("#progress");
+  let lastY = 0, ticking = false;
+  function onScroll() {
+    ticking = false;
     const y = scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     bar.classList.toggle("is-scrolled", y > 20);
     bar.classList.toggle("is-hidden", y > 500 && y > lastY && !nav.classList.contains("is-open"));
     lastY = y;
     if (y < 200) navLinks.forEach((l) => l.classList.remove("is-active"));
+  }
+  addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+
+  /* Foco de luz que sigue al cursor en las tarjetas de proyecto */
+  $("#projects").addEventListener("pointermove", (e) => {
+    const card = e.target.closest(".proj");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    card.style.setProperty("--my", `${e.clientY - r.top}px`);
   }, { passive: true });
 
   /* Sección activa en el menú */
@@ -325,10 +361,19 @@
       const num = en.target.querySelector("[data-count]");
       if (num && num.dataset.count && !reduce) countUp(num);
     });
-  }, { threshold: 0.12 }) : null;
+  }, { threshold: 0, rootMargin: "0px 0px -8% 0px" }) : null;
 
+  let firstRender = true;
   function observeReveals() {
-    $$(".reveal:not(.is-in)").forEach((el) => (revObs ? revObs.observe(el) : el.classList.add("is-in")));
+    $$(".reveal:not(.is-in), .mask:not(.is-in)").forEach((el) => {
+      // Al cambiar de idioma no se repiten las animaciones: el contenido aparece de inmediato
+      if (!revObs || (!firstRender && !el.closest(".hero"))) {
+        const r = el.getBoundingClientRect();
+        if (!revObs || r.top < innerHeight) return el.classList.add("is-in");
+      }
+      revObs.observe(el);
+    });
+    firstRender = false;
   }
 
   function countUp(el) {
@@ -347,5 +392,5 @@
   $("#year").textContent = new Date().getFullYear();
   $("#yearCap").textContent = new Date().getFullYear();
   renderAll();
-  requestAnimationFrame(() => $$(".hero .reveal").forEach((el) => el.classList.add("is-in")));
+  requestAnimationFrame(() => $$(".hero .reveal, .hero .mask").forEach((el) => el.classList.add("is-in")));
 })();

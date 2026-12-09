@@ -18,10 +18,27 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/inter-tight-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Diego Alfonso Oñate Vallejos",
+    "alternateName": "Diego Oñate",
+    "url": "https://diegoonatev.github.io/",
+    "image": "https://diegoonatev.github.io/assets/img/perfil.webp",
+    "jobTitle": "Estudiante de Ingeniería Civil Industrial",
+    "email": "mailto:d.onate06@ufromail.cl",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Universidad de La Frontera" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Temuco", "addressCountry": "CL" },
+    "sameAs": ["https://www.linkedin.com/in/diego-o%C3%B1ate"],
+    "knowsAbout": ["Control de proyectos", "Análisis de datos", "Gestión de procesos", "Python", "SQL", "Power BI", "SAP S/4HANA"]
+  }
+  </script>
 
   <script>
     /* Tema e idioma antes de pintar, para evitar parpadeo */
@@ -35,6 +52,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
   
   <!-- ============ HEADER ============ -->
   <header class="topbar" id="topbar">
@@ -58,7 +76,7 @@
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
       </button>
-      <a class="ctrl ctrl--cv" id="cvTop" target="_blank" rel="noopener"></a>
+      <a class="ctrl ctrl--cv" id="cvTop" data-cv download></a>
       <button class="ctrl ctrl--menu" id="menuBtn" type="button" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -67,16 +85,15 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
       <div class="hero__meta mono reveal">
-        <span class="dot-live" aria-hidden="true"></span>
-        <span data-t="hero.status"></span>
+        <span class="pill"><span class="dot-live" aria-hidden="true"></span><span data-t="hero.status"></span></span>
         <span class="hero__sep">—</span>
         <span data-t="meta.location"></span>
       </div>
 
       <h1 class="hero__title">
         <span class="hero__hello reveal" data-t="ui.hello"></span>
-        <span class="hero__line reveal">Diego</span>
-        <span class="hero__line hero__line--indent reveal"><em>Oñate</em><span class="hero__dot">.</span></span>
+        <span class="hero__line mask" style="--d:.05s"><span>Diego</span></span>
+        <span class="hero__line hero__line--indent mask" style="--d:.15s"><span><em>Oñate</em><span class="hero__dot">.</span></span></span>
       </h1>
 
       <figure class="hero__photo reveal">
@@ -87,7 +104,7 @@
       <div class="hero__bottom">
         <p class="hero__role reveal" data-t="hero.role"></p>
         <div class="hero__actions reveal">
-          <a class="btn btn--solid" id="cvHero" target="_blank" rel="noopener">
+          <a class="btn btn--solid" id="cvHero" data-cv download>
             <span data-t="ui.downloadCv"></span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
           </a>
@@ -102,7 +119,7 @@
     </section>
 
     <!-- Marquee -->
-    <div class="marquee-wrap" aria-hidden="true"><div class="marquee"><div class="marquee__track" id="marquee"></div></div></div>
+    <div class="areas"><ul id="areas" aria-label="Áreas"></ul></div>
 
     <!-- ============ 01 PERFIL ============ -->
     <section class="section" id="perfil">
@@ -125,7 +142,7 @@
       <header class="sec-head reveal">
         <span class="sec-num mono">(02)</span>
       </header>
-      <h2 class="sec-title reveal" data-t-html="ui.expTitle"></h2>
+      <h2 class="sec-title mask"><span data-t-html="ui.expTitle"></span></h2>
       <div class="chips" id="expFilters" role="group"></div>
       <ol class="timeline" id="timeline"></ol>
     </section>
@@ -135,7 +152,7 @@
       <header class="sec-head reveal">
         <span class="sec-num mono">(03)</span>
       </header>
-      <h2 class="sec-title reveal" data-t-html="ui.projTitle"></h2>
+      <h2 class="sec-title mask"><span data-t-html="ui.projTitle"></span></h2>
       <div class="projects" id="projects"></div>
     </section>
 
@@ -144,12 +161,15 @@
       <header class="sec-head reveal">
         <span class="sec-num mono">(04)</span>
       </header>
-      <h2 class="sec-title reveal" data-t-html="ui.toolsTitle"></h2>
+      <h2 class="sec-title mask"><span data-t-html="ui.toolsTitle"></span></h2>
+      <h3 class="sub-title reveal" data-t="ui.techTitle"></h3>
       <div class="legend mono reveal">
         <span><i class="ctx ctx--pro"></i><span data-t="ui.ctxPro"></span></span>
         <span><i class="ctx ctx--acad"></i><span data-t="ui.ctxAcad"></span></span>
       </div>
       <div class="tools" id="tools"></div>
+      <h3 class="sub-title sub-title--soft reveal" data-t="ui.softTitle"></h3>
+      <ol class="soft" id="soft"></ol>
     </section>
 
     <!-- ============ 05 CERTIFICACIONES ============ -->
@@ -157,7 +177,7 @@
       <header class="sec-head reveal">
         <span class="sec-num mono">(05)</span>
       </header>
-      <h2 class="sec-title reveal" data-t-html="ui.certsTitle"></h2>
+      <h2 class="sec-title mask"><span data-t-html="ui.certsTitle"></span></h2>
       <div class="cert-bar reveal">
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -174,7 +194,7 @@
       <header class="sec-head reveal">
         <span class="sec-num mono">(06)</span>
       </header>
-      <h2 class="contact__title reveal" data-t-html="ui.contactTitle"></h2>
+      <h2 class="contact__title mask"><span data-t-html="ui.contactTitle"></span></h2>
       <p class="contact__text reveal" data-t="ui.contactText"></p>
       <div class="contact__mail reveal">
         <a id="mailLink" class="contact__email"></a>
@@ -182,7 +202,7 @@
       </div>
       <div class="contact__links reveal">
         <a id="liFoot" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a id="cvFoot" target="_blank" rel="noopener"><span data-t="ui.viewCv"></span> ↗</a>
+        <a id="cvFoot" data-cv-view><span data-t="ui.viewCv"></span> ↗</a>
       </div>
     </section>
   </main>
@@ -210,11 +230,13 @@
           <button class="modal__close" type="button" data-close></button>
         </div>
       </div>
-      <iframe id="pdfFrame" title="Certificado"></iframe>
+      <iframe id="pdfFrame" title="Documento PDF"></iframe>
     </div>
   </dialog>
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
+  <!-- Estadísticas de visitas sin cookies (GoatCounter). Panel: https://diegoonate.goatcounter.com -->
+  <script data-goatcounter="https://diegoonate.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

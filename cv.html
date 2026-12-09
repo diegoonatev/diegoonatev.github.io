@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>CV · Diego Oñate</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <!--
+    Plantilla del CV en PDF. Se arma con los datos de assets/js/data.js.
+    Para regenerar los PDF: node scripts/generar-cv.js  (ver README)
+    Vista previa en el navegador: cv.html?lang=es  o  cv.html?lang=en
+  -->
+  <style>
+    @page { size: A4; margin: 12mm 14mm 11mm; }
+    :root {
+      --ink: #111816; --ink-2: #56635D; --line: #DDE6E1; --accent: #0B7A5C; --soft: #E3F2EB; --paper-2: #F1F6F3;
+      --sans: "Inter Tight", system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; background: #E9EEEB; font-family: var(--sans); color: var(--ink); font-size: 9.6pt; line-height: 1.42; }
+    .page { width: 210mm; min-height: 297mm; margin: 24px auto; background: #fff; padding: 13mm 14mm 12mm; position: relative; }
+    @media print { body { background: #fff; } .page { width: auto; min-height: 0; margin: 0; padding: 0; } }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; font-size: 7.2pt; }
+
+    /* Encabezado */
+    .head { display: grid; grid-template-columns: 1fr 30mm; gap: 8mm; align-items: end; padding-bottom: 6mm; border-bottom: 1.2pt solid var(--ink); }
+    .head h1 { margin: 0; font-size: 34pt; line-height: .9; letter-spacing: -.045em; font-weight: 600; }
+    .head h1 em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.02em; }
+    .head h1 .dot { color: var(--accent); }
+    .role { margin: 3.2mm 0 3mm; font-size: 11pt; font-weight: 500; letter-spacing: -.01em; }
+    .contact { display: flex; flex-wrap: wrap; gap: 1.2mm 5mm; color: var(--ink-2); font-size: 8.6pt; }
+    .contact span::before { content: ""; display: inline-block; width: 4.5pt; height: 4.5pt; border-radius: 50%; background: var(--accent); margin-right: 5pt; vertical-align: 1pt; }
+    .photo { width: 30mm; height: 34mm; border-radius: 15mm 15mm 0 0; background: var(--soft); overflow: hidden; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+    .status { display: inline-block; margin-top: 3.4mm; padding: 1.2mm 2.6mm; border-radius: 99px; background: var(--soft); color: var(--accent); }
+
+    /* Columnas */
+    .cols { display: grid; grid-template-columns: 1fr 58mm; gap: 8mm; margin-top: 6mm; }
+    section { margin-bottom: 5.2mm; break-inside: avoid-page; }
+    h2 { margin: 0 0 2.6mm; display: flex; align-items: center; gap: 2.4mm; color: var(--accent); }
+    h2::after { content: ""; flex: 1; height: .6pt; background: var(--line); }
+    .about { margin: 0; color: var(--ink); }
+
+    .item { margin-bottom: 3.4mm; break-inside: avoid; }
+    .item__top { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+    .item h3 { margin: 0; font-size: 10.2pt; font-weight: 600; letter-spacing: -.01em; }
+    .item__date { color: var(--ink-2); white-space: nowrap; font-size: 6.8pt; }
+    .item__org { margin: .4mm 0 1mm; font-family: var(--serif); font-style: italic; font-size: 10.4pt; color: var(--ink-2); line-height: 1.2; }
+    .item ul { margin: 0; padding-left: 3.6mm; }
+    .item li { margin: .5mm 0; }
+    .item li::marker { color: var(--accent); }
+    .badge { color: var(--accent); font-weight: 600; }
+
+    /* Columna lateral */
+    .side .item h3 { font-size: 9.4pt; }
+    .side .item { margin-bottom: 2.6mm; }
+    .tools { margin: 0; padding: 0; list-style: none; }
+    .tools li { margin-bottom: 2.2mm; }
+    .tools strong { display: block; font-size: 6.8pt; font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); font-weight: 400; margin-bottom: .6mm; }
+    .tags { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+    .tags span { padding: .5mm 2mm; border: .6pt solid var(--line); border-radius: 99px; font-size: 8pt; background: #fff; }
+    .tags span.pro { border-color: var(--accent); }
+    .legend { color: var(--ink-2); font-size: 7.2pt; margin: 0 0 2mm; }
+    .legend i { display: inline-block; width: 7pt; height: 7pt; border-radius: 50%; border: .8pt solid var(--accent); vertical-align: -1pt; margin-right: 3pt; }
+    .plain { margin: 0; padding: 0; list-style: none; }
+    .plain li { padding: 1.3mm 0; border-bottom: .6pt dashed var(--line); }
+    .plain li:last-child { border-bottom: 0; }
+    .plain small { display: block; color: var(--ink-2); font-size: 7.8pt; }
+    .certs li { font-size: 8.4pt; line-height: 1.3; }
+
+    .foot { margin-top: 2mm; padding-top: 3mm; border-top: .6pt solid var(--line); display: flex; justify-content: space-between; color: var(--ink-2); font-size: 6.4pt; }
+  </style>
+</head>
+<body>
+  <main class="page" id="cv"></main>
+
+  <script src="assets/js/data.js"></script>
+  <script>
+    (function () {
+      var D = window.PORTFOLIO;
+      var q = new URLSearchParams(location.search).get("lang");
+      var lang = q === "en" ? "en" : "es";
+      document.documentElement.lang = lang;
+      var t = function (v) { return v == null ? "" : typeof v === "string" ? v : (v[lang] != null ? v[lang] : v.es); };
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      var L = {
+        profile: { es: "Perfil", en: "Profile" }, work: { es: "Experiencia laboral", en: "Work experience" },
+        projects: { es: "Proyectos de innovación", en: "Innovation projects" }, lead: { es: "Liderazgo estudiantil", en: "Student leadership" },
+        teach: { es: "Docencia y mediación", en: "Teaching & facilitation" }, edu: { es: "Formación", en: "Education" },
+        tools: { es: "Herramientas", en: "Tools" }, soft: { es: "Habilidades blandas", en: "Soft skills" },
+        awards: { es: "Reconocimientos", en: "Awards" }, certs: { es: "Certificaciones y cursos", en: "Certifications & courses" },
+        pro: { es: "Usado en práctica laboral", en: "Used on the job" }, web: { es: "Portafolio", en: "Portfolio" },
+        updated: { es: "Actualizado", en: "Updated" }, more: { es: "Detalle de proyectos y certificados en", en: "Project details and certificates at" }
+      };
+      var m = D.meta;
+      var site = m.site.replace(/^https?:\/\//, "");
+      var li = decodeURIComponent(m.linkedin).replace(/^https?:\/\/(www\.)?/, "");
+
+      function exp(type) {
+        return D.experience.filter(function (e) { return e.type === type; }).map(function (e) {
+          return '<div class="item"><div class="item__top"><h3>' + esc(t(e.role)) + '</h3><span class="item__date mono">' + esc(t(e.date)) + '</span></div>' +
+            '<p class="item__org">' + esc(e.org) + (e.context ? " · " + esc(t(e.context)) : "") + '</p>' +
+            '<ul>' + t(e.points).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + '</ul></div>';
+        }).join("");
+      }
+      function projects() {
+        return D.projects.map(function (p) {
+          return '<div class="item"><div class="item__top"><h3>' + esc(p.title) + ' — ' + esc(t(p.subtitle)) + '</h3></div>' +
+            '<ul><li><span class="badge">' + esc(t(p.badge)) + '.</span> ' + esc(t(p.solution)) + '</li></ul></div>';
+        }).join("");
+      }
+      var months = { es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] };
+      function ym(d) { var p = d.split("-"); return months[lang][+p[1] - 1] + " " + p[0]; }
+      var certs = D.certifications.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+
+      document.getElementById("cv").innerHTML =
+        '<header class="head"><div>' +
+          '<h1>Diego <em>Oñate</em><span class="dot">.</span></h1>' +
+          '<p class="role">' + esc(t(D.hero.role)) + '</p>' +
+          '<div class="contact"><span>' + esc(m.email) + '</span><span>' + esc(li) + '</span><span>' + esc(site) + '</span><span>' + esc(t(m.location)) + '</span></div>' +
+          '<span class="status mono">' + esc(t(D.hero.status)) + '</span>' +
+        '</div><div class="photo"><img src="assets/img/perfil.webp" alt=""></div></header>' +
+        '<div class="cols"><div class="main">' +
+          '<section><h2 class="mono">' + t(L.profile) + '</h2><p class="about">' + esc(t(D.about)) + '</p></section>' +
+          '<section><h2 class="mono">' + t(L.work) + '</h2>' + exp("industria") + '</section>' +
+          '<section><h2 class="mono">' + t(L.projects) + '</h2>' + projects() + '</section>' +
+          '<section><h2 class="mono">' + t(L.lead) + '</h2>' + exp("liderazgo") + '</section>' +
+          '<section><h2 class="mono">' + t(L.teach) + '</h2>' + exp("docencia") + '</section>' +
+        '</div><aside class="side">' +
+          '<section><h2 class="mono">' + t(L.edu) + '</h2>' + D.education.map(function (e) {
+            return '<div class="item"><h3>' + esc(t(e.title)) + '</h3><p class="item__org" style="font-size:9.4pt">' + esc(e.org) + '</p><span class="item__date mono">' + esc(t(e.date)) + '</span></div>';
+          }).join("") + '</section>' +
+          '<section><h2 class="mono">' + t(L.tools) + '</h2><p class="legend"><i style="background:var(--accent)"></i>' + t(L.pro) + '</p><ul class="tools">' + D.tools.map(function (g) {
+            return '<li><strong>' + esc(t(g.group)) + '</strong><div class="tags">' + g.items.map(function (it) {
+              return '<span' + (it.context === "pro" ? ' class="pro"' : "") + '>' + esc(it.name) + '</span>';
+            }).join("") + '</div></li>';
+          }).join("") + '</ul></section>' +
+          '<section><h2 class="mono">' + t(L.soft) + '</h2><ul class="plain">' + D.softSkills.map(function (k) {
+            return '<li>' + esc(t(k.name)) + '</li>';
+          }).join("") + '</ul></section>' +
+          '<section><h2 class="mono">' + t(L.awards) + '</h2><ul class="plain">' + D.awards.map(function (a) {
+            return '<li><strong>' + esc(t(a.place)) + '</strong><small>' + esc(t(a.event)) + '</small></li>';
+          }).join("") + '</ul></section>' +
+          '<section><h2 class="mono">' + t(L.certs) + '</h2><ul class="plain certs">' + certs.map(function (c) {
+            return '<li>' + esc(t(c.title)) + '<small>' + esc(c.issuer) + ' · ' + ym(c.date) + '</small></li>';
+          }).join("") + '</ul></section>' +
+        '</aside></div>' +
+        '<footer class="foot mono"><span>' + t(L.more) + ' ' + esc(site) + '</span><span>' + t(L.updated) + ': ' + esc(t(m.updated)) + '</span></footer>';
+      document.documentElement.dataset.ready = "1";
+    })();
+  </script>
+</body>
+</html>
