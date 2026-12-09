@@ -1,0 +1,80 @@
+# Plan de rediseño — Portafolio Diego Oñate
+
+> Objetivo: que el portafolio se vea hecho por un diseñador gráfico (identidad propia, tipografía cuidada, ritmo visual) sin perder lo funcional (rápido, fácil de mantener, fácil de leer para un reclutador en 30 segundos).
+
+---
+
+## 1. Diagnóstico del sitio actual
+
+| Área | Situación actual | Problema |
+|---|---|---|
+| Estructura | Dos páginas (`index.html` y `Certificaciones/index.html`) que repiten perfil, stack y CV | Contenido duplicado y desincronizado: el perfil es distinto en cada una, y "Inducción en gestión de riesgos SQM" aparece como Ene 2023 en una y Ene 2024 en la otra |
+| Certificaciones | El inicio muestra 5; la otra página muestra 13; hay PDFs (C1–C8) que no tienen ficha | No hay una sola lista confiable; faltan las certificaciones nuevas |
+| Stack | Solo 6 herramientas (Python, SQL, CPLEX, Bizagi, PowerBI, Excel) | En la experiencia aparecen Aconex, Navisworks y SAP, pero no están en el stack; tampoco hay nivel de dominio ni categorías |
+| Estética | Paleta azul/slate genérica tipo plantilla, tarjetas con glassmorphism, iconos Lucide | Se ve "template", no tiene identidad visual propia |
+| Datos | "Última actualización: Agosto 2026", "Estudiante de último año" | Hoy es diciembre 2026: hay que actualizar el estado académico y las fechas |
+| Mantenimiento | Todo el contenido está escrito a mano dentro de HTML de 66 KB | Cada actualización exige editar HTML; es fácil romper algo |
+| Técnico | `lucide@latest` sin versión fija, sin meta description / Open Graph, imágenes pesadas (`hobby_team.jpg` 1,7 MB), imágenes `hobby_*` sin usar | Riesgo de que el sitio se rompa con una actualización de la librería; al compartir el link en LinkedIn/WhatsApp no aparece vista previa |
+| Privacidad | Algunos PDFs se llaman con tu correo (`109_d.onate06@…pdf`, `Diego Alfonso _diegoonatev@…pdf`) | Tu correo queda expuesto en la URL pública; conviene renombrarlos |
+
+---
+
+## 2. Propuesta de dirección visual
+
+Propongo **una sola dirección principal** y dos alternativas, para que elijas:
+
+**A. Editorial técnico (recomendada)** — estilo revista/estudio de diseño suizo.
+- Tipografía protagonista: titular grande en una serif de display (p. ej. *Fraunces* o *Instrument Serif*) combinada con una sans geométrica (*Inter Tight* / *Manrope*) y una mono para datos (*JetBrains Mono*).
+- Grilla de 12 columnas visible en el ritmo, mucho espacio en blanco, numeración de secciones (01 — Perfil, 02 — Experiencia…).
+- Paleta sobria: fondo hueso `#F4F1EA`, tinta `#141414`, un acento único (naranja seguridad `#FF5B1F`, guiño a minería/industria) + modo oscuro coherente.
+- Microinteracciones discretas: aparición al hacer scroll, cursor/hover en tarjetas, contador de cifras.
+
+**B. Industrial / blueprint** — fondo azul plano tipo plano técnico, líneas de cota, tipografía mono. Muy coherente con Ingeniería Industrial y minería, más arriesgado.
+
+**C. Minimal oscuro tech** — fondo casi negro, degradados sutiles, estilo producto SaaS. Moderno pero más común.
+
+---
+
+## 3. Nueva arquitectura de información (una sola página + subpáginas de proyecto)
+
+1. **Hero** — nombre, rol en una línea ("Ingeniero Civil Industrial · Operaciones, Control de Proyectos y Datos"), foto, CTA: *Descargar CV* / *Contactar* / *LinkedIn*. Badge de disponibilidad ("Disponible para práctica / trabajo desde …").
+2. **Cifras clave** — fila de 3–4 métricas (p. ej. "1 año de rezago documental eliminado", "+X certificaciones", "2 premios de innovación", "X estudiantes tutorados").
+3. **Sobre mí** — perfil corto + frase "Sinergia entre eficiencia de procesos y liderazgo humano".
+4. **Experiencia** — línea de tiempo con filtros: *Industria* / *Docencia* / *Liderazgo estudiantil*. Cada ítem: logo, cargo, fechas, 2–3 logros con verbo + resultado, herramientas usadas como chips.
+5. **Proyectos destacados** — tarjetas grandes tipo case study (SafePerimeter IoT, FirstSignal, + nuevos). Cada uno con página propia: problema → solución → mi rol → resultado → imágenes.
+6. **Stack y software** — agrupado por categorías con nivel de dominio:
+   - Datos y análisis: Python, SQL, Power BI, Excel avanzado…
+   - Optimización y procesos: CPLEX, Bizagi…
+   - Gestión de proyectos / construcción: SAP, Aconex, Navisworks, MS Project…
+   - Diseño / prototipado / IA: (por definir)
+7. **Certificaciones** — una sola lista completa, con buscador, filtros por categoría y por institución, orden por fecha, y botón para ver el PDF en un visor modal. Contador por categoría.
+8. **Más allá del trabajo** — hobbies (ya tienes las fotos `hobby_*.jpg` en el repo, sin usar).
+9. **Contacto** — correo, LinkedIn, ciudad, botón copiar correo; pie con fecha de última actualización.
+
+---
+
+## 4. Mejoras funcionales
+
+- **Contenido separado del diseño**: toda la información (experiencia, proyectos, software, certificaciones) en un archivo `data/*.json`. Para agregar un curso nuevo solo se agrega un bloque al JSON; la página se genera sola.
+- **Bilingüe ES / EN** con un toggle (muy valorado si postulas a mineras/multinacionales).
+- **Modo claro/oscuro** respetando la preferencia del sistema.
+- **SEO y vista previa al compartir**: `meta description`, Open Graph (imagen de portada al pegar el link en LinkedIn/WhatsApp), favicon propio.
+- **Rendimiento**: imágenes en WebP comprimidas, fuentes auto-hospedadas, iconos con versión fija, sin dependencias innecesarias. Meta: Lighthouse ≥ 95.
+- **Accesibilidad**: contraste AA, navegación por teclado, `prefers-reduced-motion`.
+- **CV**: PDF renombrado (`Diego-Onate-CV.pdf`) + versión imprimible desde el sitio.
+- **Orden de archivos**: `assets/img`, `assets/cv`, `assets/certificados` con nombres descriptivos (sin correos en los nombres).
+
+---
+
+## 5. Plan de trabajo por fases
+
+| Fase | Entregable | Depende de |
+|---|---|---|
+| 0. Insumos | Tus respuestas a las preguntas + lista completa de cursos, software y actividades + PDFs nuevos | Tú |
+| 1. Contenido | Archivo de datos ordenado y redacción de logros (verbo + acción + resultado) | Fase 0 |
+| 2. Identidad visual | Paleta, tipografías, logotipo/monograma "DO", componentes base | Elección de dirección A/B/C |
+| 3. Maqueta | Página única nueva con todas las secciones y contenido real | Fases 1–2 |
+| 4. Funcionalidad | Filtros/buscador de certificaciones, visor de PDF, modo oscuro, idioma, case studies | Fase 3 |
+| 5. Pulido y publicación | Optimización de imágenes, SEO/Open Graph, pruebas en móvil, revisión final contigo y publicación en GitHub Pages | Fase 4 |
+
+La página `Certificaciones/` se mantendrá como redirección a la nueva sección para que los links antiguos no se rompan.
