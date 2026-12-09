@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Página no encontrada · Diego Oñate</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <!-- GitHub Pages muestra este archivo para cualquier dirección que no exista. Por eso las rutas empiezan con "/". -->
+  <style>
+    :root { --paper: #FFFFFF; --paper-2: #F1F6F3; --ink: #111816; --ink-2: #56635D; --line: #DDE6E1; --accent: #0B7A5C; --accent-text: #0B7A5C; --accent-ink: #FFFFFF; --soft: #E3F2EB; --ease: cubic-bezier(.2, .7, .1, 1); }
+    [data-theme="dark"] { --paper: #0B1210; --paper-2: #121D19; --ink: #EAF2EE; --ink-2: #9DB0A7; --line: #22312B; --accent: #3FD19F; --accent-text: #5EE0B0; --accent-ink: #0B1210; --soft: #143026; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; display: grid; grid-template-rows: auto 1fr auto; padding: 28px clamp(20px, 4.5vw, 64px); }
+    a { color: inherit; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .1em; font-size: 12px; }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
+    .mark span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-family: "Instrument Serif", serif; font-style: italic; font-size: 17px; }
+    .lang { background: none; border: 1px solid var(--line); border-radius: 99px; padding: 8px 14px; color: var(--ink-2); cursor: pointer; }
+    .lang:hover { color: var(--ink); border-color: var(--ink); }
+
+    main { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; padding: 6vh 0; }
+    .code { font-size: clamp(120px, 24vw, 360px); line-height: .82; letter-spacing: -.07em; font-weight: 600; margin: 0; display: flex; align-items: baseline; }
+    .code em { font-family: "Instrument Serif", serif; font-weight: 400; font-style: italic; color: var(--accent-text); letter-spacing: -.03em; padding: 0 .02em; }
+    .code .dot { color: var(--accent); }
+    .eyebrow { color: var(--accent-text); margin: 0 0 18px; }
+    h1 { font-size: clamp(30px, 4vw, 52px); line-height: 1; letter-spacing: -.04em; font-weight: 600; margin: 0 0 16px; }
+    h1 em { font-family: "Instrument Serif", serif; font-weight: 400; }
+    p.lead { color: var(--ink-2); font-size: 18px; line-height: 1.5; margin: 0 0 30px; max-width: 42ch; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; transition: transform .3s var(--ease); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .links { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--ink); max-width: 460px; }
+    .links a { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; transition: color .2s, padding .3s var(--ease); }
+    .links a:hover { color: var(--accent-text); padding-left: 10px; }
+    .links a span { color: var(--ink-2); }
+    footer { color: var(--ink-2); display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 18px; }
+
+    /* Entrada: el 404 sube desde una máscara, una sola vez */
+    .rise { display: block; overflow: hidden; }
+    .rise > * { animation: rise .9s var(--ease) both; }
+    .fade { animation: fade .8s .25s var(--ease) both; }
+    @keyframes rise { from { transform: translateY(100%); } }
+    @keyframes fade { from { opacity: 0; transform: translateY(12px); } }
+    @media (prefers-reduced-motion: reduce) { .rise > *, .fade { animation: none; } }
+    @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="/"><span>DO</span>Diego Oñate</a>
+    <button class="lang mono" type="button" id="lang">EN</button>
+  </header>
+
+  <main>
+    <div class="rise"><p class="code" aria-hidden="true">4<em>0</em>4<span class="dot">.</span></p></div>
+    <div class="fade">
+      <p class="eyebrow mono" data-i="eyebrow"></p>
+      <h1 data-i="title"></h1>
+      <p class="lead" data-i="lead"></p>
+      <a class="btn" href="/"><span data-i="home"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a>
+      <ul class="links">
+        <li><a href="/#proyectos"><b data-i="l1"></b><span>↗</span></a></li>
+        <li><a href="/#trayectoria"><b data-i="l2"></b><span>↗</span></a></li>
+        <li><a href="/#contacto"><b data-i="l3"></b><span>↗</span></a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="mono"><span>© Diego Oñate</span><span id="path"></span></footer>
+
+  <script>
+    (function () {
+      var T = {
+        es: { eyebrow: "Error 404 · Página no encontrada", title: "Esta página <em>no existe</em>.", lead: "Puede que el enlace esté mal escrito o que la página se haya movido. Todo lo importante está en el inicio.", home: "Volver al portafolio", l1: "Proyectos", l2: "Experiencia", l3: "Contacto", doc: "Página no encontrada · Diego Oñate" },
+        en: { eyebrow: "Error 404 · Page not found", title: "This page <em>doesn't exist</em>.", lead: "The link may be mistyped or the page may have moved. Everything that matters is on the home page.", home: "Back to the portfolio", l1: "Projects", l2: "Experience", l3: "Contact", doc: "Page not found · Diego Oñate" }
+      };
+      var lang = localStorage.getItem("lang") || ((navigator.language || "es").slice(0, 2) === "es" ? "es" : "en");
+      function render() {
+        var d = T[lang];
+        document.documentElement.lang = lang;
+        document.title = d.doc;
+        [].forEach.call(document.querySelectorAll("[data-i]"), function (el) { el.innerHTML = d[el.dataset.i]; });
+        document.getElementById("lang").textContent = lang === "es" ? "EN" : "ES";
+      }
+      document.getElementById("lang").addEventListener("click", function () {
+        lang = lang === "es" ? "en" : "es";
+        localStorage.setItem("lang", lang);
+        render();
+      });
+      document.getElementById("path").textContent = location.pathname;
+      render();
+    })();
+  </script>
+  <script data-goatcounter="https://diegoonate.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

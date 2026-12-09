@@ -63,8 +63,8 @@
     document.title = lang === "es" ? "Diego Oñate — Ingeniería Civil Industrial" : "Diego Oñate — Industrial Engineering";
 
     const m = D.meta;
-    [["#cvTop", m.cvPdf], ["#cvHero", m.cvPdf], ["#cvFoot", m.cvView], ["#liHero", m.linkedin], ["#liFoot", m.linkedin]]
-      .forEach(([s, h]) => ($(s).href = h));
+    [["#liHero", m.linkedin], ["#liFoot", m.linkedin]].forEach(([s, h]) => ($(s).href = h));
+    $$("[data-cv], [data-cv-view]").forEach((a) => (a.href = t(m.cvPdf)));
     const mail = $("#mailLink");
     mail.href = "mailto:" + m.email;
     mail.textContent = m.email;
@@ -140,6 +140,15 @@
       </div>`).join("");
   }
 
+  function renderSoft() {
+    $("#soft").innerHTML = D.softSkills.map((k, i) => `
+      <li class="soft__item reveal" style="--d:${(i % 3) * 0.08}s">
+        <span class="soft__n mono">${String(i + 1).padStart(2, "0")}</span>
+        <strong>${esc(t(k.name))}</strong>
+        <p>${esc(t(k.proof))}</p>
+      </li>`).join("");
+  }
+
   const sortedCerts = () => D.certifications.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
 
   function renderCertFilters() {
@@ -187,6 +196,7 @@
     renderTimeline();
     renderProjects();
     renderTools();
+    renderSoft();
     renderCertFilters();
     renderCerts();
     observeReveals();
@@ -224,6 +234,11 @@
     openModal($("#caseModal"));
   }
 
+  /* Evento en GoatCounter (si el script cargó; un bloqueador lo impide sin romper nada) */
+  function track(path, title) {
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true });
+  }
+
   function openPdf(src, title) {
     // En móviles los PDF embebidos suelen fallar: se abren en pestaña nueva
     if (matchMedia("(max-width: 800px)").matches) { window.open(src, "_blank", "noopener"); return; }
@@ -255,6 +270,13 @@
       applyCertFilter();
       return;
     }
+    const cvView = e.target.closest("[data-cv-view]");
+    if (cvView) {
+      e.preventDefault();
+      track("cv-ver-" + lang, "Ver CV (" + lang + ")");
+      return openPdf(cvView.getAttribute("href"), "CV · Diego Oñate");
+    }
+    if (e.target.closest("[data-cv]")) track("cv-descarga-" + lang, "Descarga CV (" + lang + ")");
     const cert = e.target.closest(".cert__btn[data-pdf]");
     if (cert) return openPdf(cert.dataset.pdf, cert.dataset.title);
     const proj = e.target.closest(".proj");

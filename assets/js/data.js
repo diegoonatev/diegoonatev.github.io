@@ -12,8 +12,9 @@ window.PORTFOLIO = {
     fullName: "Diego Alfonso Oñate Vallejos",
     email: "d.onate06@ufromail.cl",
     linkedin: "https://www.linkedin.com/in/diego-o%C3%B1ate",
-    cvPdf: "https://docs.google.com/document/d/12oMtW12oNcIXESputu2PM4OSS2scAG0S/export?format=pdf",
-    cvView: "https://docs.google.com/document/d/12oMtW12oNcIXESputu2PM4OSS2scAG0S/preview",
+    site: "https://diegoonatev.github.io",
+    /* CV en PDF generado desde este mismo archivo (ver README: "Actualizar el CV") */
+    cvPdf: { es: "assets/cv/Diego-Onate-CV-ES.pdf", en: "assets/cv/Diego-Onate-CV-EN.pdf" },
     location: { es: "Temuco, Chile", en: "Temuco, Chile" },
     updated: { es: "Diciembre 2026", en: "December 2026" }
   },
@@ -308,6 +309,23 @@ window.PORTFOLIO = {
     }
   ],
 
+  /* Habilidades blandas: cada una con la experiencia que la respalda */
+  softSkills: [
+    { name: { es: "Liderazgo y representación", en: "Leadership & representation" }, proof: { es: "3 periodos en dirigencia estudiantil, representando a estudiantes de 19 carreras.", en: "3 terms in student government, representing students from 19 degree programs." } },
+    { name: { es: "Comunicación y oratoria", en: "Communication & public speaking" }, proof: { es: "Clases de nivelación para hasta 90 estudiantes y exposición en el congreso CEGID.", en: "Remedial classes for up to 90 students and a talk at the CEGID congress." } },
+    { name: { es: "Mediación y empatía", en: "Facilitation & empathy" }, proof: { es: "Mediador en Fundación Mustakis y Delegado de Bienestar estudiantil.", en: "Facilitator at the Mustakis Foundation and Student Welfare Delegate." } },
+    { name: { es: "Diplomacia y negociación", en: "Diplomacy & negotiation" }, proof: { es: "Canalización de inquietudes estudiantiles y alianzas entre industria y estudiantes (CUVI).", en: "Channeling student concerns and building industry–student partnerships (CUVI)." } },
+    { name: { es: "Formulación de proyectos", en: "Project design" }, proof: { es: "3 proyectos de innovación formulados y presentados en competencias nacionales y regionales.", en: "3 innovation projects designed and pitched in national and regional competitions." } },
+    { name: { es: "Trabajo en equipo interdisciplinario", en: "Interdisciplinary teamwork" }, proof: { es: "Trabajo en equipos multidisciplinarios en el Rally de Innovación, Neurohack e INNSPIRA.", en: "Multidisciplinary teamwork at the Innovation Rally, Neurohack and INNSPIRA." } }
+  ],
+
+  /* Formación (se usa en el CV en PDF) */
+  education: [
+    { title: { es: "Ingeniería Civil Industrial", en: "Industrial Engineering (Ingeniería Civil Industrial)" }, org: "Universidad de La Frontera · Temuco", date: { es: "Cursando último año", en: "Final year" } },
+    { title: { es: "Minor en Análisis de Datos", en: "Minor in Data Analytics" }, org: "Universidad de La Frontera", date: { es: "En curso", en: "In progress" } },
+    { title: { es: "Semestre de intercambio académico", en: "Academic exchange semester" }, org: "Universidad de Jaén · España", date: { es: "Próximamente", en: "Upcoming" } }
+  ],
+
   /* ------------------------------------------------------------------
      cat: ia | datos | gestion
      date: AAAA-MM-DD (o AAAA-MM) — se usa para ordenar
@@ -354,7 +372,9 @@ window.PORTFOLIO = {
     },
     expTitle: { es: "Experiencia", en: "Experience" },
     projTitle: { es: "Proyectos e innovación", en: "Projects & innovation" },
-    toolsTitle: { es: "Habilidades técnicas", en: "Technical skills" },
+    toolsTitle: { es: "Habilidades", en: "Skills" },
+    techTitle: { es: "Herramientas y software", en: "Tools & software" },
+    softTitle: { es: "Habilidades blandas", en: "Soft skills" },
     certsTitle: { es: "Certificaciones", en: "Certifications" },
     contactTitle: { es: "Contacto", en: "Contact" },
     contactText: {

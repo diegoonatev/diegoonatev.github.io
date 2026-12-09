@@ -18,9 +18,9 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/inter-tight-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/styles.css">
 
   <script type="application/ld+json">
@@ -76,7 +76,7 @@
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
       </button>
-      <a class="ctrl ctrl--cv" id="cvTop" target="_blank" rel="noopener"></a>
+      <a class="ctrl ctrl--cv" id="cvTop" data-cv download></a>
       <button class="ctrl ctrl--menu" id="menuBtn" type="button" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -104,7 +104,7 @@
       <div class="hero__bottom">
         <p class="hero__role reveal" data-t="hero.role"></p>
         <div class="hero__actions reveal">
-          <a class="btn btn--solid" id="cvHero" target="_blank" rel="noopener">
+          <a class="btn btn--solid" id="cvHero" data-cv download>
             <span data-t="ui.downloadCv"></span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
           </a>
@@ -162,11 +162,14 @@
         <span class="sec-num mono">(04)</span>
       </header>
       <h2 class="sec-title mask"><span data-t-html="ui.toolsTitle"></span></h2>
+      <h3 class="sub-title reveal" data-t="ui.techTitle"></h3>
       <div class="legend mono reveal">
         <span><i class="ctx ctx--pro"></i><span data-t="ui.ctxPro"></span></span>
         <span><i class="ctx ctx--acad"></i><span data-t="ui.ctxAcad"></span></span>
       </div>
       <div class="tools" id="tools"></div>
+      <h3 class="sub-title sub-title--soft reveal" data-t="ui.softTitle"></h3>
+      <ol class="soft" id="soft"></ol>
     </section>
 
     <!-- ============ 05 CERTIFICACIONES ============ -->
@@ -199,7 +202,7 @@
       </div>
       <div class="contact__links reveal">
         <a id="liFoot" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a id="cvFoot" target="_blank" rel="noopener"><span data-t="ui.viewCv"></span> ↗</a>
+        <a id="cvFoot" data-cv-view><span data-t="ui.viewCv"></span> ↗</a>
       </div>
     </section>
   </main>
@@ -227,11 +230,13 @@
           <button class="modal__close" type="button" data-close></button>
         </div>
       </div>
-      <iframe id="pdfFrame" title="Certificado"></iframe>
+      <iframe id="pdfFrame" title="Documento PDF"></iframe>
     </div>
   </dialog>
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
+  <!-- Estadísticas de visitas sin cookies (GoatCounter). Panel: https://diegoonate.goatcounter.com -->
+  <script data-goatcounter="https://diegoonate.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
