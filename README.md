@@ -6,15 +6,12 @@ Portafolio profesional de Diego Oñate, publicado en https://diegoonatev.github.
 
 ```
 index.html                 Página única (estructura)
-cv.html                    Plantilla del CV en PDF (usa los mismos datos)
 404.html                   Página de error para direcciones que no existen
-scripts/generar-cv.js      Genera los PDF del CV en español e inglés
 assets/js/data.js          TODO el contenido (español / inglés) ← se edita aquí
 assets/js/main.js          Lógica: idioma, tema, filtros, buscador, visores
 assets/css/styles.css      Diseño (colores, tipografías, animaciones)
 assets/img/                Fotos (WebP), favicon e imagen de vista previa (og.png)
 assets/certificados/       PDFs de certificados
-assets/cv/                 CV en PDF (ES y EN), generado con scripts/generar-cv.js
 assets/fonts/ + fonts.css  Fuentes alojadas en el sitio (licencia SIL Open Font License)
 Certificaciones/index.html Redirección a la sección de certificaciones (links antiguos)
 ```
@@ -51,19 +48,9 @@ Agrega un bloque en `experience`. `type` puede ser `industria`, `docencia`, `lid
 - Fecha de "Última actualización": `meta.updated`.
 - Estado (buscando práctica, intercambio): `hero.status` y `hero.exchange`.
 - Habilidades blandas: `softSkills` (nombre + experiencia que la respalda).
-- Formación que aparece en el CV: `education`.
-
-### Actualizar el CV
-
-El CV en PDF se arma con los datos de `data.js`. Después de cualquier cambio de contenido:
-
-```bash
-npm install playwright && npx playwright install chromium   # solo la primera vez
-node scripts/generar-cv.js
-```
-
-Se reescriben `assets/cv/Diego-Onate-CV-ES.pdf` y `assets/cv/Diego-Onate-CV-EN.pdf`.
-Para ver la plantilla en el navegador antes de generar: abre `cv.html?lang=es` o `cv.html?lang=en`.
+- CV: está en Google Docs. `meta.cvPdf` es el enlace de descarga (termina en `export?format=pdf`)
+  y `meta.cvView` el de vista en línea (termina en `preview`). Si cambias de documento, actualiza ambos;
+  el documento debe estar compartido como "Cualquier persona con el enlace".
 
 ## Estadísticas de visitas (GoatCounter)
 

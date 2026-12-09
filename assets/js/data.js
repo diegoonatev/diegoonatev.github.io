@@ -13,8 +13,9 @@ window.PORTFOLIO = {
     email: "d.onate06@ufromail.cl",
     linkedin: "https://www.linkedin.com/in/diego-o%C3%B1ate",
     site: "https://diegoonatev.github.io",
-    /* CV en PDF generado desde este mismo archivo (ver README: "Actualizar el CV") */
-    cvPdf: { es: "assets/cv/Diego-Onate-CV-ES.pdf", en: "assets/cv/Diego-Onate-CV-EN.pdf" },
+    /* CV en Google Docs: cvPdf descarga el PDF y cvView lo muestra en línea */
+    cvPdf: "https://docs.google.com/document/d/12oMtW12oNcIXESputu2PM4OSS2scAG0S/export?format=pdf",
+    cvView: "https://docs.google.com/document/d/12oMtW12oNcIXESputu2PM4OSS2scAG0S/preview",
     location: { es: "Temuco, Chile", en: "Temuco, Chile" },
     updated: { es: "Diciembre 2026", en: "December 2026" }
   },
@@ -319,13 +320,6 @@ window.PORTFOLIO = {
     { name: { es: "Trabajo en equipo interdisciplinario", en: "Interdisciplinary teamwork" }, proof: { es: "Trabajo en equipos multidisciplinarios en el Rally de Innovación, Neurohack e INNSPIRA.", en: "Multidisciplinary teamwork at the Innovation Rally, Neurohack and INNSPIRA." } }
   ],
 
-  /* Formación (se usa en el CV en PDF) */
-  education: [
-    { title: { es: "Ingeniería Civil Industrial", en: "Industrial Engineering (Ingeniería Civil Industrial)" }, org: "Universidad de La Frontera · Temuco", date: { es: "Cursando último año", en: "Final year" } },
-    { title: { es: "Minor en Análisis de Datos", en: "Minor in Data Analytics" }, org: "Universidad de La Frontera", date: { es: "En curso", en: "In progress" } },
-    { title: { es: "Semestre de intercambio académico", en: "Academic exchange semester" }, org: "Universidad de Jaén · España", date: { es: "Próximamente", en: "Upcoming" } }
-  ],
-
   /* ------------------------------------------------------------------
      cat: ia | datos | gestion
      date: AAAA-MM-DD (o AAAA-MM) — se usa para ordenar
@@ -360,6 +354,7 @@ window.PORTFOLIO = {
     cv: { es: "CV", en: "CV" },
     downloadCv: { es: "Descargar CV", en: "Download CV" },
     viewCv: { es: "Ver CV online", en: "View CV online" },
+    cvTitle: { es: "Currículum · Diego Oñate", en: "Résumé · Diego Oñate" },
     contact: { es: "Contacto", en: "Contact" },
     hello: { es: "Hola, soy", en: "Hi, I'm" },
     sec: {
