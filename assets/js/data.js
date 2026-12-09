@@ -144,13 +144,11 @@ window.PORTFOLIO = {
       points: {
         es: [
           "Representé a estudiantes de las 19 carreras de la Facultad de Ingeniería y Ciencias, con cercanía y escucha activa de sus problemas.",
-          "Canalicé las inquietudes estudiantiles ante la facultad, buscando acuerdos con diplomacia y liderazgo.",
           "Como Delegado de Bienestar, acompañé y orienté a compañeros en temas de bienestar estudiantil.",
           "Como Delegado de Deportes y Recreación, organicé actividades deportivas que fortalecieron la integración de la comunidad."
         ],
         en: [
           "Represented students from all 19 degree programs of the Faculty of Engineering and Sciences, staying close to them and actively listening to their concerns.",
-          "Channeled student concerns to the faculty, building agreements through diplomacy and leadership.",
           "As Student Welfare Delegate, supported and guided fellow students on well-being matters.",
           "As Sports & Recreation Delegate, organized sports activities that strengthened community integration."
         ]
