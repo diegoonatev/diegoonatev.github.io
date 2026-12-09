@@ -21,11 +21,11 @@ window.PORTFOLIO = {
   /* ------------------------------------------------------------------ */
   hero: {
     role: {
-      es: "Ingeniería Civil Industrial · Operaciones, control de proyectos y datos",
-      en: "Industrial Engineering · Operations, project control & data"
+      es: "Estudiante de Ingeniería Civil Industrial · Operaciones, control de proyectos y análisis de datos",
+      en: "Industrial Engineering student · Operations, project control & data analysis"
     },
-    status: { es: "Buscando práctica profesional", en: "Open to internship opportunities" },
-    exchange: { es: "Próximo intercambio · Universidad de Jaén, España", en: "Upcoming exchange · University of Jaén, Spain" },
+    status: { es: "Disponible para práctica profesional", en: "Available for internship" },
+    exchange: { es: "Intercambio académico próximo · Universidad de Jaén, España", en: "Upcoming academic exchange · University of Jaén, Spain" },
     quote: {
       es: "Sinergia entre eficiencia de procesos y liderazgo humano.",
       en: "Synergy between process efficiency and human leadership."
@@ -39,9 +39,9 @@ window.PORTFOLIO = {
 
   stats: [
     { value: "3°", label: { es: "Lugar nacional · Rally Latinoamericano de Innovación", en: "National 3rd place · Latin American Innovation Rally" } },
-    { value: "90", label: { es: "Estudiantes en una sola sesión de tutoría", en: "Students in a single tutoring session" } },
-    { value: "1 año", valueEn: "1 year", label: { es: "De rezago documental eliminado en prevención (Besalco)", en: "Of safety-document backlog cleared (Besalco)" } },
-    { value: "auto:certs", label: { es: "Certificaciones y cursos completados", en: "Certifications & courses completed" } }
+    { value: "90", label: { es: "Estudiantes por sesión de tutoría (máximo)", en: "Students per tutoring session (max.)" } },
+    { value: "1 año", valueEn: "1 year", label: { es: "De rezago documental de prevención regularizado (Besalco)", en: "Of safety-document backlog cleared (Besalco)" } },
+    { value: "auto:certs", label: { es: "Certificaciones y cursos aprobados", en: "Certifications & courses completed" } }
   ],
 
   /* ------------------------------------------------------------------
@@ -150,7 +150,7 @@ window.PORTFOLIO = {
     {
       type: "liderazgo",
       org: "UFROMAKERS",
-      role: { es: "Co-líder estratégico", en: "Strategic co-lead" },
+      role: { es: "Co-líder", en: "Co-lead" },
       date: { es: "Oct 2025 — Actualidad", en: "Oct 2025 — Present" },
       points: {
         es: ["Co-lidero la organización y coordino proyectos de cultura maker, innovación tecnológica y prototipado rápido."],
@@ -295,26 +295,26 @@ window.PORTFOLIO = {
   ],
 
   certCategories: {
-    ia: { es: "IA y generativa", en: "AI & generative" },
+    ia: { es: "Inteligencia artificial", en: "Artificial intelligence" },
     datos: { es: "Datos y productividad", en: "Data & productivity" },
     gestion: { es: "Gestión y seguridad", en: "Management & safety" }
   },
 
   hobbies: [
-    { img: "assets/img/hobby-deporte.webp", label: { es: "Deporte en equipo", en: "Team sports" } },
-    { img: "assets/img/hobby-vinculacion.webp", label: { es: "Vinculación con la industria", en: "Industry outreach" } },
+    { img: "assets/img/hobby-deporte.webp", label: { es: "Deportes", en: "Sports" } },
+    { img: "assets/img/hobby-vinculacion.webp", label: { es: "Vinculación con el medio", en: "Community engagement" } },
     { img: "assets/img/hobby-arte.webp", label: { es: "Dibujo", en: "Drawing" } },
-    { img: "assets/img/hobby-lectura.webp", label: { es: "Lectura científica", en: "Science reading" } },
-    { img: "assets/img/hobby-gym.webp", label: { es: "Entrenamiento", en: "Training" } }
+    { img: "assets/img/hobby-lectura.webp", label: { es: "Lectura", en: "Reading" } },
+    { img: "assets/img/hobby-gym.webp", label: { es: "Actividad física", en: "Fitness" } }
   ],
 
   /* Textos fijos de la interfaz */
   ui: {
-    nav: { es: ["Perfil", "Trayectoria", "Proyectos", "Herramientas", "Certificaciones", "Contacto"], en: ["Profile", "Journey", "Projects", "Tools", "Certifications", "Contact"] },
+    nav: { es: ["Perfil", "Experiencia", "Proyectos", "Habilidades", "Certificaciones", "Contacto"], en: ["Profile", "Experience", "Projects", "Skills", "Certifications", "Contact"] },
     cv: { es: "CV", en: "CV" },
     downloadCv: { es: "Descargar CV", en: "Download CV" },
     viewCv: { es: "Ver CV online", en: "View CV online" },
-    contact: { es: "Contactar", en: "Get in touch" },
+    contact: { es: "Contacto", en: "Contact" },
     hello: { es: "Hola, soy", en: "Hi, I'm" },
     sec: {
       about: { es: "Perfil", en: "Profile" },
@@ -325,28 +325,28 @@ window.PORTFOLIO = {
       life: { es: "Fuera del aula", en: "Beyond the classroom" },
       contact: { es: "Contacto", en: "Contact" }
     },
-    expTitle: { es: "Industria, aula y <em>liderazgo</em>.", en: "Industry, classroom and <em>leadership</em>." },
-    projTitle: { es: "Ideas que <em>compiten</em>.", en: "Ideas that <em>compete</em>." },
-    toolsTitle: { es: "Lo que uso para <em>resolver</em>.", en: "What I use to <em>solve</em>." },
-    certsTitle: { es: "Aprendizaje <em>continuo</em>.", en: "Continuous <em>learning</em>." },
-    lifeTitle: { es: "Lo que me <em>mueve</em>.", en: "What <em>drives</em> me." },
-    contactTitle: { es: "Hablemos<em>.</em>", en: "Let's talk<em>.</em>" },
+    expTitle: { es: "Experiencia", en: "Experience" },
+    projTitle: { es: "Proyectos e innovación", en: "Projects & innovation" },
+    toolsTitle: { es: "Habilidades técnicas", en: "Technical skills" },
+    certsTitle: { es: "Certificaciones", en: "Certifications" },
+    lifeTitle: { es: "Intereses", en: "Interests" },
+    contactTitle: { es: "Contacto", en: "Contact" },
     contactText: {
-      es: "¿Tienes una práctica en operaciones, control de proyectos o gestión de procesos? Escríbeme.",
-      en: "Have an internship in operations, project control or process management? Write to me."
+      es: "Disponible para práctica profesional en operaciones, control de proyectos o gestión de procesos.",
+      en: "Available for a professional internship in operations, project control or process management."
     },
-    filters: { all: { es: "Todo", en: "All" }, industria: { es: "Industria", en: "Industry" }, docencia: { es: "Docencia", en: "Teaching" }, liderazgo: { es: "Liderazgo", en: "Leadership" }, formacion: { es: "Formación", en: "Education" } },
+    filters: { all: { es: "Todas", en: "All" }, industria: { es: "Experiencia laboral", en: "Work experience" }, docencia: { es: "Docencia", en: "Teaching" }, liderazgo: { es: "Liderazgo estudiantil", en: "Student leadership" }, formacion: { es: "Formación académica", en: "Education" } },
     awardsTitle: { es: "Reconocimientos", en: "Recognition" },
-    caseCta: { es: "Ver caso", en: "View case" },
-    problem: { es: "El problema", en: "The problem" },
-    solution: { es: "La solución", en: "The solution" },
-    edge: { es: "El diferencial", en: "The edge" },
+    caseCta: { es: "Ver detalle", en: "View details" },
+    problem: { es: "Problema", en: "Problem" },
+    solution: { es: "Solución", en: "Solution" },
+    edge: { es: "Propuesta de valor", en: "Value proposition" },
     skillsApplied: { es: "Competencias aplicadas", en: "Applied skills" },
-    ctxPro: { es: "Uso profesional", en: "Professional use" },
-    ctxAcad: { es: "Uso académico", en: "Academic use" },
+    ctxPro: { es: "Experiencia laboral", en: "Work experience" },
+    ctxAcad: { es: "Formación académica", en: "Academic training" },
     search: { es: "Buscar curso o institución…", en: "Search course or issuer…" },
-    view: { es: "Ver", en: "View" },
-    onRequest: { es: "A solicitud", en: "On request" },
+    view: { es: "Ver certificado", en: "View certificate" },
+    onRequest: { es: "Disponible a solicitud", en: "Available on request" },
     noResults: { es: "Sin resultados para esa búsqueda.", en: "No results for that search." },
     results: { es: "resultados", en: "results" },
     copy: { es: "Copiar correo", en: "Copy email" },

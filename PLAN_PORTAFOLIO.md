@@ -84,7 +84,8 @@ La página `Certificaciones/` se mantendrá como redirección a la nueva secció
 ## 6. Estado (diciembre 2026)
 
 **Hecho — versión 2.0**
-- Dirección visual A (editorial técnico) aplicada, con modo claro/oscuro y versión ES/EN.
+- Dirección visual editorial con paleta grafito + violeta (elegida por Diego), foto a color, modo claro/oscuro y versión ES/EN.
+- Terminología profesional estándar: Experiencia, Proyectos e innovación, Habilidades técnicas, Certificaciones, Intereses, Contacto.
 - Página única con 7 secciones; `Certificaciones/` redirige a la nueva sección.
 - Contenido separado en `assets/js/data.js` (ver README para actualizar).
 - 14 certificaciones unificadas, con buscador, filtros y visor de PDF; se sumó el curso de BIG school que no aparecía.

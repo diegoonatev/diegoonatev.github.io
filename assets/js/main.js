@@ -155,7 +155,7 @@
           <span class="cert__title">${esc(t(c.title))}<small>${esc(t(D.certCategories[c.cat]))}</small></span>
           <span class="cert__meta">${esc(c.issuer)}${c.hours ? ` · ${esc(c.hours)}` : ""}</span>
           <span class="cert__meta cert__date mono">${fmtDate(c.date)}</span>
-          <span class="cert__go ${c.pdf ? "" : "is-muted"}">${c.pdf ? esc(t(D.ui.view)) + " ↗" : esc(t(D.ui.onRequest))}</span>
+          <span class="cert__go ${c.pdf ? "" : "is-muted"}">${c.pdf ? `<span class="cert__go-txt">${esc(t(D.ui.view))}</span> ↗` : `<span class="cert__go-txt">${esc(t(D.ui.onRequest))}</span>`}</span>
         </button>
       </li>`).join("") + `<li class="cert-empty" hidden>${esc(t(D.ui.noResults))}</li>`;
     applyCertFilter();
@@ -273,7 +273,7 @@
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     localStorage.setItem("theme", next);
-    $('meta[name="theme-color"]').content = next === "dark" ? "#0F0F0E" : "#F2EEE6";
+    $('meta[name="theme-color"]').content = next === "dark" ? "#0E0E14" : "#FFFFFF";
   });
 
   const menuBtn = $("#menuBtn"), nav = $(".topnav");
