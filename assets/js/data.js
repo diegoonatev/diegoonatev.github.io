@@ -382,9 +382,9 @@ window.PORTFOLIO = {
     updated: { es: "Última actualización", en: "Last updated" },
     close: { es: "Cerrar", en: "Close" },
     openNew: { es: "Abrir en pestaña nueva", en: "Open in new tab" },
-    marquee: {
-      es: ["Control de proyectos", "Análisis de datos", "Gestión de procesos", "Liderazgo", "Innovación", "Prevención de riesgos", "Optimización"],
-      en: ["Project control", "Data analysis", "Process management", "Leadership", "Innovation", "Risk prevention", "Optimization"]
+    areas: {
+      es: ["Control de proyectos", "Análisis de datos", "Gestión de procesos", "Optimización", "Innovación", "Liderazgo"],
+      en: ["Project control", "Data analysis", "Process management", "Optimization", "Innovation", "Leadership"]
     }
   }
 };
