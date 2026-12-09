@@ -193,7 +193,7 @@ window.PORTFOLIO = {
     { place: { es: "3° lugar nacional · Impacto Social", en: "National 3rd place · Social Impact" }, event: { es: "Rally Latinoamericano de Innovación 2026 · Kimun (equipo Fiquitos)", en: "Latin American Innovation Rally 2026 · Kimun (team Fiquitos)" }, url: "https://youtu.be/ACX36uWRNjY" },
     { place: { es: "4° lugar · Finalista entre 8 equipos", en: "4th place · Finalist among 8 teams" }, event: { es: "Neurohack 2026 · Desafío Bluba", en: "Neurohack 2026 · Bluba challenge" } },
     { place: { es: "Semifinalista", en: "Semifinalist" }, event: { es: "INNSPIRA Araucanía", en: "INNSPIRA Araucanía" } },
-    { place: { es: "Organizador y expositor", en: "Organizer & speaker" }, event: { es: "Congreso CEGID · CUVI", en: "CEGID Congress · CUVI" } }
+    { place: { es: "3° lugar", en: "3rd place" }, event: { es: "Campeonato Intercarreras de Vóleibol Masculino 2026 · Indu Voley", en: "Inter-program Men's Volleyball Championship 2026 · Indu Voley" } }
   ],
 
   projects: [
@@ -334,14 +334,6 @@ window.PORTFOLIO = {
     gestion: { es: "Gestión y seguridad", en: "Management & safety" }
   },
 
-  hobbies: [
-    { img: "assets/img/hobby-deporte.webp", label: { es: "Deportes", en: "Sports" } },
-    { img: "assets/img/hobby-vinculacion.webp", label: { es: "Vinculación con el medio", en: "Community engagement" } },
-    { img: "assets/img/hobby-arte.webp", label: { es: "Dibujo", en: "Drawing" } },
-    { img: "assets/img/hobby-lectura.webp", label: { es: "Lectura", en: "Reading" } },
-    { img: "assets/img/hobby-gym.webp", label: { es: "Actividad física", en: "Fitness" } }
-  ],
-
   /* Textos fijos de la interfaz */
   ui: {
     nav: { es: ["Perfil", "Experiencia", "Proyectos", "Habilidades", "Certificaciones", "Contacto"], en: ["Profile", "Experience", "Projects", "Skills", "Certifications", "Contact"] },
@@ -356,14 +348,12 @@ window.PORTFOLIO = {
       projects: { es: "Proyectos y logros", en: "Projects & awards" },
       tools: { es: "Herramientas", en: "Toolkit" },
       certs: { es: "Certificaciones", en: "Certifications" },
-      life: { es: "Fuera del aula", en: "Beyond the classroom" },
       contact: { es: "Contacto", en: "Contact" }
     },
     expTitle: { es: "Experiencia", en: "Experience" },
     projTitle: { es: "Proyectos e innovación", en: "Projects & innovation" },
     toolsTitle: { es: "Habilidades técnicas", en: "Technical skills" },
     certsTitle: { es: "Certificaciones", en: "Certifications" },
-    lifeTitle: { es: "Intereses", en: "Interests" },
     contactTitle: { es: "Contacto", en: "Contact" },
     contactText: {
       es: "Disponible para práctica profesional en operaciones, control de proyectos o gestión de procesos.",

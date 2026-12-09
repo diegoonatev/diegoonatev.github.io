@@ -180,11 +180,6 @@
     $("#certCount").textContent = `${String(n).padStart(2, "0")} / ${String(D.certifications.length).padStart(2, "0")} ${t(D.ui.results)}`;
   }
 
-  function renderGallery() {
-    $("#gallery").innerHTML = D.hobbies.map((h) => `
-      <figure class="g-item reveal"><img src="${h.img}" alt="${esc(t(h.label))}" loading="lazy" decoding="async"><figcaption class="mono">${esc(t(h.label))}</figcaption></figure>`).join("");
-  }
-
   function renderAll() {
     root.lang = lang;
     renderStatic();
@@ -196,7 +191,6 @@
     renderTools();
     renderCertFilters();
     renderCerts();
-    renderGallery();
     observeReveals();
   }
 
