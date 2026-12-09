@@ -38,9 +38,9 @@ window.PORTFOLIO = {
   },
 
   stats: [
-    { value: "3°", label: { es: "Lugar nacional · Rally Latinoamericano de Innovación 2026", en: "National 3rd place · Latin American Innovation Rally 2026" } },
-    { value: "auto:projects", label: { es: "Proyectos de innovación formulados y presentados en competencias", en: "Innovation projects designed and pitched in competitions" } },
+    { value: "3", label: { es: "Periodos en dirigencia estudiantil: Centro de Estudiantes de la Facultad (19 carreras) y TRICEL", en: "Terms in student government: Faculty Student Council (19 degree programs) and Electoral Tribunal" } },
     { value: "+1 año", valueEn: "+1 year", label: { es: "De docencia y mediación (PAAU y Fundación Mustakis): comunicación, empatía y manejo de grupos", en: "Of teaching and facilitation (PAAU & Mustakis Foundation): communication, empathy and group management" } },
+    { value: "auto:projects", label: { es: "Proyectos de innovación formulados y presentados en competencias", en: "Innovation projects designed and pitched in competitions" } },
     { value: "auto:certs", label: { es: "Certificaciones y cursos aprobados", en: "Certifications & courses completed" } }
   ],
 
@@ -144,11 +144,13 @@ window.PORTFOLIO = {
       points: {
         es: [
           "Delegado de Deportes y Recreación: planificación, presupuesto y ejecución de actividades deportivas para integrar a la comunidad de la facultad.",
-          "Delegado de Bienestar: apoyo a iniciativas de bienestar estudiantil de la facultad."
+          "Delegado de Bienestar: apoyo a iniciativas de bienestar estudiantil de la facultad.",
+          "El Centro de Estudiantes representa a las 19 carreras de la Facultad de Ingeniería y Ciencias."
         ],
         en: [
           "Sports & Recreation Delegate: planning, budgeting and running sports activities to bring the faculty community together.",
-          "Student Welfare Delegate: supported student well-being initiatives across the faculty."
+          "Student Welfare Delegate: supported student well-being initiatives across the faculty.",
+          "The Student Council represents all 19 degree programs of the Faculty of Engineering and Sciences."
         ]
       },
       tags: []
