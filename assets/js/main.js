@@ -36,6 +36,13 @@
         <circle class="art-ring art-pulse" cx="110" cy="80" r="30" style="stroke:var(--accent);opacity:1"/>
         <path class="art-line art-dash" d="M0 92h48l10-14 10 30 14-62 14 76 12-40 8 10h104"/>
         <circle class="art-acc" cx="110" cy="80" r="7"/></svg>`,
+    kimun: `<svg viewBox="0 0 220 160" aria-hidden="true">
+        <path class="art-ring" d="M150 70a40 40 0 0 1 0 50M162 58a58 58 0 0 1 0 74"/>
+        <path class="art-ring art-pulse" d="M140 80a24 24 0 0 1 0 30" style="stroke:var(--accent);opacity:1"/>
+        <path class="art-ring art-pulse" d="M140 80a24 24 0 0 1 0 30" style="stroke:var(--accent);opacity:1"/>
+        <rect class="art-line" x="88" y="40" width="44" height="80" rx="8"/><path class="art-line" d="M104 50h12"/>
+        <circle class="art-acc" cx="110" cy="84" r="9"/><circle cx="110" cy="84" r="3.5" fill="var(--paper-2)"/>
+        <path class="art-line art-dash" d="M0 140h52l10-12h96l10 12h52"/></svg>`,
     safeperimeter: `<svg viewBox="0 0 220 160" aria-hidden="true">
         <path class="art-ring" d="M150 128a74 74 0 0 0-74-74M150 128a50 50 0 0 0-50-50"/>
         <path class="art-ring art-pulse" d="M150 128a30 30 0 0 0-30-30" style="stroke:var(--accent);opacity:1"/>
@@ -219,7 +226,8 @@
       <p class="mono case__badge">${esc(t(p.badge))}</p>
       <h2 class="case__title" id="caseTitle">${esc(p.title)}</h2>
       <p class="case__sub">${esc(t(p.subtitle))}</p>
-      <div class="case__grid">${row(D.ui.problem, p.problem)}${row(D.ui.solution, p.solution)}${row(D.ui.edge, p.edge)}</div>
+      <div class="case__grid">${row(D.ui.problem, p.problem)}${row(D.ui.solution, p.solution)}${row(D.ui.edge, p.edge)}${p.result ? row(D.ui.result, p.result) : ""}</div>
+      ${p.links ? `<div class="case__links">${p.links.map((l) => `<a class="btn btn--line btn--sm" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))} ↗</a>`).join("")}</div>` : ""}
       <div class="case__skills"><h3 class="mono">${esc(t(D.ui.skillsApplied))}</h3><div>${p.skills[lang].map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div></div>`;
     openModal($("#caseModal"));
   }

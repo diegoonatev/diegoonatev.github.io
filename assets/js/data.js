@@ -190,13 +190,41 @@ window.PORTFOLIO = {
 
   /* ------------------------------------------------------------------ */
   awards: [
-    { place: { es: "3° lugar nacional", en: "National 3rd place" }, event: { es: "Rally Latinoamericano de Innovación 2026 · Equipo Fiquitos", en: "Latin American Innovation Rally 2026 · Team Fiquitos" }, url: "https://youtu.be/ACX36uWRNjY" },
+    { place: { es: "3° lugar nacional · Impacto Social", en: "National 3rd place · Social Impact" }, event: { es: "Rally Latinoamericano de Innovación 2026 · Kimun (equipo Fiquitos)", en: "Latin American Innovation Rally 2026 · Kimun (team Fiquitos)" }, url: "https://youtu.be/ACX36uWRNjY" },
     { place: { es: "4° lugar · Finalista entre 8 equipos", en: "4th place · Finalist among 8 teams" }, event: { es: "Neurohack 2026 · Desafío Bluba", en: "Neurohack 2026 · Bluba challenge" } },
     { place: { es: "Semifinalista", en: "Semifinalist" }, event: { es: "INNSPIRA Araucanía", en: "INNSPIRA Araucanía" } },
     { place: { es: "Organizador y expositor", en: "Organizer & speaker" }, event: { es: "Congreso CEGID · CUVI", en: "CEGID Congress · CUVI" } }
   ],
 
   projects: [
+    {
+      id: "kimun",
+      title: "Kimun",
+      subtitle: { es: "Celulares en desuso convertidos en seguridad vehicular", en: "Old phones turned into vehicle security" },
+      badge: { es: "3° lugar nacional · Rally 2026", en: "National 3rd place · Rally 2026" },
+      tags: ["IoT", { es: "Impacto social", en: "Social impact" }, { es: "Economía circular", en: "Circular economy" }],
+      problem: {
+        es: "El robo de vehículos afecta a muchas familias y los sistemas de seguridad comerciales no siempre son accesibles. Al mismo tiempo, millones de celulares antiguos quedan guardados sin uso.",
+        en: "Vehicle theft affects many families and commercial security systems are not always affordable. Meanwhile, millions of old phones sit unused."
+      },
+      solution: {
+        es: "Reutilizar celulares antiguos y aprovechar los sensores de los dispositivos para crear un sistema de seguridad que ayude a prevenir el robo de vehículos.",
+        en: "Reuse old phones and their built-in sensors to create a security system that helps prevent vehicle theft."
+      },
+      edge: {
+        es: "Usa hardware que ya existe: baja el costo de la solución y da una segunda vida a dispositivos que de otro modo serían residuo electrónico.",
+        en: "It relies on hardware that already exists: lower cost, and a second life for devices that would otherwise become e-waste."
+      },
+      result: {
+        es: "1° lugar de la sede UFRO y 3° lugar nacional en la categoría Impacto Social, entre 129 equipos y 1.133 participantes de 16 universidades, tras 28 horas de competencia.",
+        en: "1st place at the UFRO venue and national 3rd place in the Social Impact category, among 129 teams and 1,133 participants from 16 universities, after 28 hours of competition."
+      },
+      links: [
+        { label: { es: "Ver video", en: "Watch video" }, url: "https://youtu.be/ACX36uWRNjY" },
+        { label: { es: "Leer noticia", en: "Read news article" }, url: "https://www.eldiariodelaaraucania.cl/2026/10/23/ufro-tercer-lugar-rally-latinoamericano-innovacion-2026/" }
+      ],
+      skills: { es: ["Innovación con impacto social", "Prototipado", "Trabajo interdisciplinario", "Modelo de negocio"], en: ["Social-impact innovation", "Prototyping", "Interdisciplinary teamwork", "Business model"] }
+    },
     {
       id: "firstsignal",
       title: "FirstSignal",
@@ -348,6 +376,7 @@ window.PORTFOLIO = {
     problem: { es: "Problema", en: "Problem" },
     solution: { es: "Solución", en: "Solution" },
     edge: { es: "Propuesta de valor", en: "Value proposition" },
+    result: { es: "Resultado", en: "Result" },
     skillsApplied: { es: "Competencias aplicadas", en: "Applied skills" },
     ctxPro: { es: "Experiencia laboral", en: "Work experience" },
     ctxAcad: { es: "Formación académica", en: "Academic training" },

@@ -99,7 +99,7 @@ La página `Certificaciones/` se mantendrá como redirección a la nueva secció
 - Fotos o material de SafePerimeter y FirstSignal para enriquecer los casos.
 
 **Datos por confirmar**
-- Rally Latinoamericano de Innovación 2026 (equipo Fiquitos): nombre y descripción del proyecto, para agregarlo como ficha.
+- Kimun: revisar el texto del "Problema" (redactado como contexto, no viene de la noticia) y tu rol en el equipo.
 - Centro de Estudiantes: años de cada periodo (Deportes y Bienestar) y si sigues en el cargo.
 - Mes de término en Fundación Mustakis y como vicepresidente de UFROMAKERS (hoy dice "2026").
 - Intercambio en Jaén: semestre y año.

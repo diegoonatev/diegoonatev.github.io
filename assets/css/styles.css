@@ -300,7 +300,8 @@ html[lang="es"] .ctrl--lang [data-l="es"], html[lang="en"] .ctrl--lang [data-l="
 .tl.is-open .tl__toggle { transform: rotate(45deg); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
 /* ----------------------------- PROYECTOS ----------------------------- */
-.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.projects .proj__title { font-size: clamp(30px, 3vw, 46px); }
 .proj {
   position: relative; text-align: left; border: 1px solid var(--line); background: var(--paper-2);
   border-radius: var(--radius); padding: clamp(24px, 3vw, 40px); min-height: 460px;
@@ -458,6 +459,7 @@ html[lang="es"] .ctrl--lang [data-l="es"], html[lang="en"] .ctrl--lang [data-l="
 .case__row { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .case__row h3 { margin: 4px 0 0; color: var(--accent-text); font-weight: 400; }
 .case__row p { margin: 0; font-size: 17px; }
+.case__links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
 .case__skills { margin-top: 26px; }
 .case__skills h3 { color: var(--ink-2); font-weight: 400; margin: 0 0 10px; }
 .case__skills div { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -489,6 +491,8 @@ html[lang="es"] .ctrl--lang [data-l="es"], html[lang="en"] .ctrl--lang [data-l="
   }
   .topnav.is-open a { font-size: 28px; font-weight: 600; letter-spacing: -.03em; padding: 10px 0; border-radius: 0; background: none; color: var(--ink); border-bottom: 1px solid var(--line); }
   .stats { grid-template-columns: repeat(2, 1fr); }
+  .projects { grid-template-columns: 1fr 1fr; }
+  .projects .proj:first-child { grid-column: span 2; }
   .stats li:nth-child(2) { border-right: 0; }
   .stats li:nth-child(n+3) { border-top: 1px solid var(--line); }
   .tools { grid-template-columns: repeat(2, 1fr); }
@@ -511,6 +515,7 @@ html[lang="es"] .ctrl--lang [data-l="es"], html[lang="en"] .ctrl--lang [data-l="
   .tl__date { grid-column: 1 / -1; padding: 0 0 8px; display: flex; gap: 12px; }
   .tl__type { margin: 0; }
   .projects { grid-template-columns: 1fr; }
+  .projects .proj:first-child { grid-column: auto; }
   .proj { min-height: 400px; }
   .awards li { grid-template-columns: 1fr; gap: 2px; }
   .tools { grid-template-columns: 1fr; }
