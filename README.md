@@ -79,7 +79,7 @@ Si usas otro código, cámbialo en la etiqueta `data-goatcounter` al final de `i
 
 ### Después de cambiar CSS o JavaScript
 
-Los archivos se cargan con un número de versión (`styles.css?v=20261221`, `main.js?v=20261221`…)
+Los archivos se cargan con un número de versión (`styles.css?v=20261221b`, `main.js?v=20261221b`…)
 para que los navegadores no muestren una copia antigua guardada. Si modificas `styles.css`,
 `main.js`, `motion.js` o `data.js`, cambia ese número en `index.html` (y el de `styles.css` en `404.html`),
 por ejemplo por la fecha del día.

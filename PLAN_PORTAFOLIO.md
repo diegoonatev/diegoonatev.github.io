@@ -129,3 +129,8 @@ La página `Certificaciones/` se mantendrá como redirección a la nueva secció
 - Solo se anima transform/opacity/clip-path y sin scroll suavizado artificial, para que no se ponga lenta; respeta "reducir movimiento".
 - Archivos con número de versión para evitar que el navegador mezcle versiones (causa de la página en blanco tras publicar la v3.0), y respaldo que muestra el contenido si un script falla.
 
+**Hecho — versión 3.2 (fluidez)**
+- Se quitó la animación del fondo de color, que recalculaba una capa de pantalla completa en cada cuadro del scroll; el fondo ahora es una capa fija que se dibuja una sola vez.
+- La barra de progreso ya no mide la altura de la página en cada cuadro.
+- Medido con CPU limitada a 1/4: en pantalla de 1920 px el scroll pasó de ~30 a ~55 cuadros por segundo; en 1440 px de ~43 a ~58.
+

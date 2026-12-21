@@ -78,7 +78,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 
 /* Malla: capa fija (se pinta una vez, no se recalcula al hacer scroll) */
 .mesh {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  /* Capa propia (translateZ) y alto fijo de pantalla grande: se dibuja una vez y no se repinta al hacer scroll
+     ni cuando aparece/desaparece la barra del navegador en celulares */
+  position: fixed; inset: 0 0 auto 0; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
+  transform: translateZ(0); contain: strict;
   background:
     radial-gradient(42vmax 38vmax at 8% 10%, var(--m1), transparent 70%),
     radial-gradient(38vmax 34vmax at 92% 6%, var(--m2), transparent 70%),

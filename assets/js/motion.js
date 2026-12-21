@@ -41,12 +41,6 @@
     .from(".areas li", { autoAlpha: 0, y: 12, scale: 0.9, duration: 0.7, stagger: 0.05 }, 0.85)
     .from(".topbar__inner", { autoAlpha: 0, y: -24, duration: 1, clearProps: "transform" }, 0.2);
 
-  /* 2 · El fondo de color acompaña el scroll (la foto no se mueve, para no recortarla) */
-  gsap.to(".mesh", {
-    yPercent: -6, scale: 1.15, rotate: 0.001, ease: "none",
-    scrollTrigger: { start: 0, end: "max", scrub: 1.2 }
-  });
-
   /* 3 · Títulos de sección: las palabras suben desde una máscara */
   function splitTitles() {
     $$(".sec-title > span, .contact__title > span").forEach((el) => {
