@@ -397,6 +397,17 @@ window.PORTFOLIO = {
     updated: { es: "Última actualización", en: "Last updated" },
     close: { es: "Cerrar", en: "Close" },
     openNew: { es: "Abrir en pestaña nueva", en: "Open in new tab" },
+    areasTitle: { es: "Enfoque profesional", en: "Professional focus" },
+    nextStop: { es: "Próximo destino", en: "Next stop" },
+    exchangeUni: { es: "Universidad de Jaén", en: "University of Jaén" },
+    exchangeNote: { es: "Semestre de intercambio · España", en: "Exchange semester · Spain" },
+    meshLabel: { es: "Cambiar combinación de color", en: "Change colour combination" },
+    meshNames: {
+      esmeralda: { es: "Esmeralda", en: "Emerald" },
+      aurora: { es: "Aurora", en: "Aurora" },
+      ultravioleta: { es: "Ultravioleta", en: "Ultraviolet" }
+    },
+    contactSide: { es: "Enlaces", en: "Links" },
     areas: {
       es: ["Control de proyectos", "Análisis de datos", "Gestión de procesos", "Optimización", "Innovación", "Liderazgo"],
       en: ["Project control", "Data analysis", "Process management", "Optimization", "Innovation", "Leadership"]

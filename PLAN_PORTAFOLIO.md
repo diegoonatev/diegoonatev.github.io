@@ -116,3 +116,11 @@ La página `Certificaciones/` se mantendrá como redirección a la nueva secció
 - Mes de término en Fundación Mustakis y como vicepresidente de UFROMAKERS (hoy dice "2026").
 - Intercambio en Jaén: semestre y año.
 - CEGID: fecha y tema de tu presentación.
+
+**Hecho — versión 3.0 (bento + vidrio)**
+- Rediseño en *bento grid*: todo el contenido vive en tarjetas de vidrio (glassmorphism) de distintos tamaños sobre un fondo de malla de degradados (*gradient mesh*).
+- Tres combinaciones de color, cada una con modo claro y oscuro (6 en total), elegibles con el botón de color de la barra superior: **Esmeralda** (verdes y celeste), **Aurora** (verde + violeta) y **Ultravioleta** (violetas y rosa).
+- El vidrio no usa desenfoque en tiempo real (`backdrop-filter`), para que la página no se ponga lenta; el efecto se logra con transparencia, bordes y brillos.
+- Foto con fondo transparente para que combine con cualquier paleta.
+- Contraste AA verificado en las 6 combinaciones; página 404 y vista previa (og.png) con el nuevo estilo.
+

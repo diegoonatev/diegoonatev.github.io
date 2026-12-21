@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="light" data-mesh="esmeralda">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diego Oñate — Ingeniería Civil Industrial</title>
   <meta name="description" content="Portafolio de Diego Oñate, estudiante de último año de Ingeniería Civil Industrial (UFRO). Operaciones, control de proyectos, análisis de datos y liderazgo.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#EEF6F2">
   <link rel="canonical" href="https://diegoonatev.github.io/">
 
   <meta property="og:type" content="website">
@@ -45,168 +45,190 @@
     (function () {
       var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.dataset.theme = t;
+      var m = localStorage.getItem("mesh");
+      document.documentElement.dataset.mesh = /^(esmeralda|aurora|ultravioleta)$/.test(m) ? m : "esmeralda";
       var l = localStorage.getItem("lang") || ((navigator.language || "es").slice(0, 2) === "es" ? "es" : "en");
       document.documentElement.lang = l;
     })();
   </script>
 </head>
 <body>
+  <!-- Fondo: malla de color fija (cambia con data-mesh en <html>) -->
+  <div class="mesh" aria-hidden="true"></div>
   <a class="skip" href="#main">Saltar al contenido</a>
   <div class="progress" id="progress" aria-hidden="true"></div>
-  
+
   <!-- ============ HEADER ============ -->
   <header class="topbar" id="topbar">
-    <a href="#top" class="mark" aria-label="Inicio">
-      <span class="mark__logo">DO</span>
-      <span class="mark__name">Diego Oñate</span>
-    </a>
-    <nav class="topnav" aria-label="Secciones">
-      <a href="#perfil" data-nav="0"></a>
-      <a href="#trayectoria" data-nav="1"></a>
-      <a href="#proyectos" data-nav="2"></a>
-      <a href="#herramientas" data-nav="3"></a>
-      <a href="#certificaciones" data-nav="4"></a>
-      <a href="#contacto" data-nav="5"></a>
-    </nav>
-    <div class="controls">
-      <button class="ctrl ctrl--lang" id="langBtn" type="button" aria-label="Cambiar idioma / Change language">
-        <span data-l="es">ES</span><span class="sep">/</span><span data-l="en">EN</span>
-      </button>
-      <button class="ctrl" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro">
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
-      </button>
-      <a class="ctrl ctrl--cv" id="cvTop" data-cv download></a>
-      <button class="ctrl ctrl--menu" id="menuBtn" type="button" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+    <div class="topbar__inner">
+      <a href="#top" class="mark" aria-label="Inicio">
+        <span class="mark__logo">DO</span>
+        <span class="mark__name">Diego Oñate</span>
+      </a>
+      <nav class="topnav" aria-label="Secciones">
+        <a href="#perfil" data-nav="0"></a>
+        <a href="#trayectoria" data-nav="1"></a>
+        <a href="#proyectos" data-nav="2"></a>
+        <a href="#herramientas" data-nav="3"></a>
+        <a href="#certificaciones" data-nav="4"></a>
+        <a href="#contacto" data-nav="5"></a>
+      </nav>
+      <div class="controls">
+        <button class="ctrl ctrl--mesh" id="meshBtn" type="button"><span class="mesh-dot" aria-hidden="true"></span></button>
+        <button class="ctrl ctrl--lang" id="langBtn" type="button" aria-label="Cambiar idioma / Change language">
+          <span data-l="es">ES</span><span class="sep">/</span><span data-l="en">EN</span>
+        </button>
+        <button class="ctrl" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+        <a class="ctrl ctrl--cv" id="cvTop" data-cv download></a>
+        <button class="ctrl ctrl--menu" id="menuBtn" type="button" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <div class="hero__meta mono reveal">
-        <span class="pill"><span class="dot-live" aria-hidden="true"></span><span data-t="hero.status"></span></span>
-        <span class="hero__sep">—</span>
-        <span data-t="meta.location"></span>
-      </div>
-
-      <h1 class="hero__title">
-        <span class="hero__hello reveal" data-t="ui.hello"></span>
-        <span class="hero__line mask" style="--d:.05s"><span>Diego</span></span>
-        <span class="hero__line hero__line--indent mask" style="--d:.15s"><span><em>Oñate</em><span class="hero__dot">.</span></span></span>
-      </h1>
-
-      <figure class="hero__photo reveal">
-        <span class="frame"><img src="assets/img/perfil.webp" alt="Retrato de Diego Oñate" width="704" height="704" fetchpriority="high"></span>
-        <figcaption class="mono"><span>UFRO · Ing. Civil Industrial</span><span id="yearCap"></span></figcaption>
-      </figure>
-
-      <div class="hero__bottom">
-        <p class="hero__role reveal" data-t="hero.role"></p>
-        <div class="hero__actions reveal">
+    <!-- ============ HERO (bento) ============ -->
+    <section class="hero bento" id="top">
+      <article class="card card--intro reveal">
+        <div class="hero__meta mono">
+          <span class="pill"><span class="dot-live" aria-hidden="true"></span><span data-t="hero.status"></span></span>
+          <span class="hero__loc" data-t="meta.location"></span>
+        </div>
+        <h1 class="hero__title">
+          <span class="hero__hello" data-t="ui.hello"></span>
+          <span class="hero__line mask" style="--d:.05s"><span>Diego</span></span>
+          <span class="hero__line mask" style="--d:.15s"><span><em>Oñate</em><span class="hero__dot">.</span></span></span>
+        </h1>
+        <p class="hero__role" data-t="hero.role"></p>
+        <div class="hero__actions">
           <a class="btn btn--solid" id="cvHero" data-cv download>
             <span data-t="ui.downloadCv"></span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
           </a>
-          <a class="btn btn--line" id="cvViewHero" data-cv-view>
+          <a class="btn btn--glass" id="cvViewHero" data-cv-view>
             <span data-t="ui.viewCv"></span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
           </a>
-          <a class="btn btn--line" href="#contacto"><span data-t="ui.contact"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a>
-          <a class="btn btn--ghost" id="liHero" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <a class="btn btn--glass" href="#contacto"><span data-t="ui.contact"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a>
+          <a class="btn btn--glass btn--icon" id="liHero" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
             <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
-            LinkedIn
+            <span class="btn__txt">LinkedIn</span>
           </a>
         </div>
-        <p class="hero__exchange mono reveal"><span class="flag" aria-hidden="true">✈</span> <span data-t="hero.exchange"></span></p>
+      </article>
+
+      <figure class="card card--photo hero__photo reveal" style="--d:.1s">
+        <span class="frame"><img src="assets/img/perfil.webp" alt="Retrato de Diego Oñate" width="704" height="704" fetchpriority="high"></span>
+        <figcaption class="mono"><span>UFRO · Ing. Civil Industrial</span><span id="yearCap"></span></figcaption>
+      </figure>
+
+      <div class="card card--exchange reveal" style="--d:.2s">
+        <span class="card__label mono"><span aria-hidden="true">✈</span> <span data-t="ui.nextStop"></span></span>
+        <strong class="exchange__uni" data-t="ui.exchangeUni"></strong>
+        <span class="exchange__note" data-t="ui.exchangeNote"></span>
+      </div>
+
+      <div class="card card--areas reveal" style="--d:.25s">
+        <span class="card__label mono" data-t="ui.areasTitle"></span>
+        <ul class="areas" id="areas" aria-label="Áreas"></ul>
       </div>
     </section>
 
-    <!-- Marquee -->
-    <div class="areas"><ul id="areas" aria-label="Áreas"></ul></div>
-
     <!-- ============ 01 PERFIL ============ -->
     <section class="section" id="perfil">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">(01)</span>
-      </header>
-      <div class="about">
-        <blockquote class="about__quote reveal" data-t="hero.quote"></blockquote>
-        <p class="about__text reveal" data-t="about"></p>
-      </div>
-      <ul class="stats" id="stats"></ul>
-      <div class="awards reveal">
-        <h3 class="mono awards__title" data-t="ui.awardsTitle"></h3>
-        <ul id="awards"></ul>
+      <header class="sec-head reveal"><span class="sec-num mono">(01)</span><span class="sec-label mono" data-t="ui.sec.about"></span></header>
+      <div class="bento bento--profile">
+        <article class="card card--about reveal">
+          <blockquote class="about__quote" data-t="hero.quote"></blockquote>
+          <p class="about__text" data-t="about"></p>
+        </article>
+        <ul class="stats" id="stats"></ul>
+        <article class="card card--awards reveal">
+          <h3 class="card__label mono" data-t="ui.awardsTitle"></h3>
+          <ul class="awards" id="awards"></ul>
+        </article>
       </div>
     </section>
 
     <!-- ============ 02 TRAYECTORIA ============ -->
     <section class="section" id="trayectoria">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">(02)</span>
-      </header>
-      <h2 class="sec-title mask"><span data-t-html="ui.expTitle"></span></h2>
-      <div class="chips" id="expFilters" role="group"></div>
-      <ol class="timeline" id="timeline"></ol>
+      <header class="sec-head reveal"><span class="sec-num mono">(02)</span><span class="sec-label mono" data-t="ui.sec.exp"></span></header>
+      <div class="bento bento--exp">
+        <aside class="card card--side reveal">
+          <h2 class="sec-title mask"><span data-t-html="ui.expTitle"></span></h2>
+          <div class="chips" id="expFilters" role="group"></div>
+        </aside>
+        <div class="card card--list reveal" style="--d:.1s">
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+      </div>
     </section>
 
     <!-- ============ 03 PROYECTOS ============ -->
-    <section class="section section--dark" id="proyectos">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">(03)</span>
-      </header>
+    <section class="section" id="proyectos">
+      <header class="sec-head reveal"><span class="sec-num mono">(03)</span><span class="sec-label mono" data-t="ui.sec.projects"></span></header>
       <h2 class="sec-title mask"><span data-t-html="ui.projTitle"></span></h2>
       <div class="projects" id="projects"></div>
     </section>
 
-    <!-- ============ 04 HERRAMIENTAS ============ -->
+    <!-- ============ 04 HABILIDADES ============ -->
     <section class="section" id="herramientas">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">(04)</span>
-      </header>
+      <header class="sec-head reveal"><span class="sec-num mono">(04)</span><span class="sec-label mono" data-t="ui.sec.tools"></span></header>
       <h2 class="sec-title mask"><span data-t-html="ui.toolsTitle"></span></h2>
-      <h3 class="sub-title reveal" data-t="ui.techTitle"></h3>
-      <div class="legend mono reveal">
-        <span><i class="ctx ctx--pro"></i><span data-t="ui.ctxPro"></span></span>
-        <span><i class="ctx ctx--acad"></i><span data-t="ui.ctxAcad"></span></span>
+      <div class="sub-head reveal">
+        <h3 class="sub-title" data-t="ui.techTitle"></h3>
+        <div class="legend mono">
+          <span><i class="ctx ctx--pro"></i><span data-t="ui.ctxPro"></span></span>
+          <span><i class="ctx ctx--acad"></i><span data-t="ui.ctxAcad"></span></span>
+        </div>
       </div>
       <div class="tools" id="tools"></div>
-      <h3 class="sub-title sub-title--soft reveal" data-t="ui.softTitle"></h3>
+      <div class="sub-head sub-head--soft reveal"><h3 class="sub-title" data-t="ui.softTitle"></h3></div>
       <ol class="soft" id="soft"></ol>
     </section>
 
     <!-- ============ 05 CERTIFICACIONES ============ -->
     <section class="section" id="certificaciones">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">(05)</span>
-      </header>
-      <h2 class="sec-title mask"><span data-t-html="ui.certsTitle"></span></h2>
-      <div class="cert-bar reveal">
-        <label class="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="certSearch" autocomplete="off">
-        </label>
-        <div class="chips" id="certFilters" role="group"></div>
+      <header class="sec-head reveal"><span class="sec-num mono">(05)</span><span class="sec-label mono" data-t="ui.sec.certs"></span></header>
+      <div class="card card--certs reveal">
+        <div class="certs__head">
+          <h2 class="sec-title mask"><span data-t-html="ui.certsTitle"></span></h2>
+          <div class="cert-bar">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="certSearch" autocomplete="off">
+            </label>
+            <div class="chips" id="certFilters" role="group"></div>
+          </div>
+        </div>
+        <p class="cert-count mono" id="certCount" aria-live="polite"></p>
+        <ol class="certs" id="certs"></ol>
       </div>
-      <p class="cert-count mono" id="certCount" aria-live="polite"></p>
-      <ol class="certs" id="certs"></ol>
     </section>
 
     <!-- ============ 06 CONTACTO ============ -->
-    <section class="contact" id="contacto">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">(06)</span>
-      </header>
-      <h2 class="contact__title mask"><span data-t-html="ui.contactTitle"></span></h2>
-      <p class="contact__text reveal" data-t="ui.contactText"></p>
-      <div class="contact__mail reveal">
-        <a id="mailLink" class="contact__email"></a>
-        <button type="button" class="btn btn--line btn--sm" id="copyBtn"><span data-t="ui.copy"></span></button>
-      </div>
-      <div class="contact__links reveal">
-        <a id="liFoot" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a id="cvFoot" data-cv-view><span data-t="ui.viewCv"></span> ↗</a>
+    <section class="section" id="contacto">
+      <header class="sec-head reveal"><span class="sec-num mono">(06)</span><span class="sec-label mono" data-t="ui.sec.contact"></span></header>
+      <div class="bento bento--contact">
+        <div class="card card--contact reveal">
+          <h2 class="contact__title mask"><span data-t-html="ui.contactTitle"></span></h2>
+          <p class="contact__text" data-t="ui.contactText"></p>
+          <div class="contact__mail">
+            <a id="mailLink" class="contact__email"></a>
+            <button type="button" class="btn btn--glass btn--sm" id="copyBtn"><span data-t="ui.copy"></span></button>
+          </div>
+        </div>
+        <div class="card card--links reveal" style="--d:.1s">
+          <span class="card__label mono" data-t="ui.contactSide"></span>
+          <div class="contact__links">
+            <a id="liFoot" target="_blank" rel="noopener"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
+            <a id="cvFoot" data-cv-view><span data-t="ui.viewCv"></span><span aria-hidden="true">↗</span></a>
+            <a id="cvFootDl" data-cv download><span data-t="ui.downloadCv"></span><span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="contact__loc mono"><span class="dot-live" aria-hidden="true"></span><span data-t="meta.location"></span></p>
+        </div>
       </div>
     </section>
   </main>
