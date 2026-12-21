@@ -119,7 +119,7 @@ La página `Certificaciones/` se mantendrá como redirección a la nueva secció
 
 **Hecho — versión 3.0 (bento + vidrio)**
 - Rediseño en *bento grid*: todo el contenido vive en tarjetas de vidrio (glassmorphism) de distintos tamaños sobre un fondo de malla de degradados (*gradient mesh*).
-- Cuatro combinaciones de color, cada una con modo claro y oscuro, elegibles con el botón de color de la barra superior: **Grafito** (escala de grises, por defecto), **Esmeralda** (verdes y celeste), **Aurora** (verde + violeta) y **Ultravioleta** (violetas y rosa).
+- Solo modo claro (el modo oscuro se retiró porque la foto no se veía bien). Cuatro combinaciones de color, elegibles con el botón de color de la barra superior: **Grafito** (escala de grises, por defecto), **Esmeralda** (verdes y celeste), **Aurora** (verde + violeta) y **Ultravioleta** (violetas y rosa).
 - El vidrio no usa desenfoque en tiempo real (`backdrop-filter`), para que la página no se ponga lenta; el efecto se logra con transparencia, bordes y brillos.
 - Foto con fondo transparente para que combine con cualquier paleta.
 - Contraste AA verificado en todas las combinaciones; página 404 y vista previa (og.png) con el nuevo estilo.

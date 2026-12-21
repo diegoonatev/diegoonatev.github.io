@@ -295,15 +295,8 @@
 
   /* Color de la barra del navegador en móviles = color base de la malla */
   function syncThemeColor() {
-    $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim() || "#EEF6F2";
+    $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim() || "#E7E7E5";
   }
-
-  $("#themeBtn").addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    localStorage.setItem("theme", next);
-    syncThemeColor();
-  });
 
   /* Combinaciones de color de la malla */
   const MESHES = ["grafito", "esmeralda", "aurora", "ultravioleta"];

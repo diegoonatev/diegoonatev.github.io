@@ -8,7 +8,7 @@ Portafolio profesional de Diego Oñate, publicado en https://diegoonatev.github.
 index.html                 Página única (estructura)
 404.html                   Página de error para direcciones que no existen
 assets/js/data.js          TODO el contenido (español / inglés) ← se edita aquí
-assets/js/main.js          Lógica: idioma, tema, filtros, buscador, visores
+assets/js/main.js          Lógica: idioma, combinación de color, filtros, buscador, visores
 assets/css/styles.css      Diseño (colores, tipografías, animaciones)
 assets/img/                Fotos (WebP), favicon e imagen de vista previa (og.png)
 assets/certificados/       PDFs de certificados

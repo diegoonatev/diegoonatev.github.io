@@ -3,7 +3,7 @@
    Dirección: bento grid · tarjetas de vidrio sobre malla de color
    ---------------------------------------------------------------------
    - Combinaciones de color: data-mesh en <html> = grafito | esmeralda | aurora | ultravioleta
-     (cada una con modo claro y oscuro, ver bloque "MALLAS").
+     (solo modo claro, ver bloque "MALLAS").
    - El "vidrio" es translucidez + borde de luz + brillo superior, SIN
      backdrop-filter: sobre una malla suave se ve igual y el scroll queda fluido.
    ===================================================================== */
@@ -21,7 +21,7 @@
   --r-sm: 14px;
   --ease: cubic-bezier(.2, .7, .1, 1);
 
-  /* Tema claro (valores comunes) */
+  /* Valores comunes (el sitio usa solo modo claro) */
   --ink: #0F1A16;
   --ink-2: #47564F;
   --glass: rgba(255, 255, 255, .46);
@@ -35,19 +35,6 @@
   --backdrop: rgba(10, 20, 16, .55);
 }
 
-[data-theme="dark"] {
-  --ink: #EAF2EE;
-  --ink-2: #A3B4AC;
-  --glass: rgba(6, 10, 9, .46);
-  --glass-2: rgba(14, 22, 19, .82);
-  --glass-border: rgba(255, 255, 255, .11);
-  --glass-line: rgba(255, 255, 255, .08);
-  --hi: rgba(255, 255, 255, .09);
-  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 24px 48px -24px rgba(0, 0, 0, .7);
-  --modal: #111A17;
-  --bar: rgba(14, 20, 18, .9);
-  --backdrop: rgba(0, 0, 0, .6);
-}
 
 /* ------------------------------ MALLAS ------------------------------
    --bg: color base · --m1..--m5: manchas de color · --accent*: color de acción
@@ -59,36 +46,17 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 18px 40px -22px rgba(0, 0, 0, .3);
   --modal: #FAFAF9; --backdrop: rgba(12, 12, 12, .55);
 }
-[data-mesh="grafito"][data-theme="dark"] {
-  --bg: #0C0C0D; --m1: #3A3A3C; --m2: #1A1A1C; --m3: #2C2C2E; --m4: #444446; --m5: #202022;
-  --accent: #F0F0EE; --accent-ink: #0C0C0D; --accent-text: #F0F0EE; --accent-2: #8E8E93;
-  --ink: #EDEDEB; --ink-2: #A9A9A7; --glass: rgba(8, 8, 9, .46); --glass-2: rgba(20, 20, 21, .82);
-  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 24px 48px -24px rgba(0, 0, 0, .7);
-  --modal: #161617; --bar: rgba(20, 20, 21, .9);
-}
 [data-mesh="esmeralda"] {
   --bg: #E9F4EF; --m1: #7FE3B5; --m2: #5FCBBB; --m3: #C2EC8C; --m4: #8FCBF2; --m5: #B9EED3;
   --accent: #0B7A5C; --accent-ink: #FFFFFF; --accent-text: #075A44; --accent-2: #2B8FD0;
-}
-[data-mesh="esmeralda"][data-theme="dark"] {
-  --bg: #06100D; --m1: #0E6B4F; --m2: #0B5360; --m3: #2C5A18; --m4: #0E3D5A; --m5: #0A3A2C;
-  --accent: #3FD19F; --accent-ink: #06100D; --accent-text: #5EE0B0; --accent-2: #6CC4F5;
 }
 [data-mesh="aurora"] {
   --bg: #EFEEF8; --m1: #86E3BE; --m2: #B6A0FA; --m3: #F0B5EC; --m4: #86D9D6; --m5: #CFC2FF;
   --accent: #0B7A5C; --accent-ink: #FFFFFF; --accent-text: #075A44; --accent-2: #6B45D8;
 }
-[data-mesh="aurora"][data-theme="dark"] {
-  --bg: #090A13; --m1: #0E6B4F; --m2: #45309A; --m3: #682A6C; --m4: #0B5360; --m5: #2A2470;
-  --accent: #3FD19F; --accent-ink: #090A13; --accent-text: #5EE0B0; --accent-2: #B49CFF;
-}
 [data-mesh="ultravioleta"] {
   --bg: #F1EEFB; --m1: #B49DFF; --m2: #93A1FF; --m3: #EBA6EA; --m4: #F8C1D8; --m5: #CFC0FF;
   --accent: #6430D2; --accent-ink: #FFFFFF; --accent-text: #5A27C6; --accent-2: #D0479E;
-}
-[data-mesh="ultravioleta"][data-theme="dark"] {
-  --bg: #0A0815; --m1: #4B2BA6; --m2: #2A399C; --m3: #772C80; --m4: #5A1F4E; --m5: #2A1F6B;
-  --accent: #B69CFF; --accent-ink: #120B24; --accent-text: #C6B3FF; --accent-2: #F28AC8;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -125,7 +93,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   content: ""; position: absolute; inset: 0; opacity: .07;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-[data-theme="dark"] .mesh::after { opacity: .1; }
 
 /* Barra de progreso de lectura */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
@@ -186,9 +153,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .ctrl--lang span[data-l] { opacity: .4; transition: opacity .2s; }
 html[lang="es"] .ctrl--lang [data-l="es"], html[lang="en"] .ctrl--lang [data-l="en"] { opacity: 1; color: var(--accent-text); }
 .ctrl--lang .sep { opacity: .3; }
-.i-moon { display: none; }
-[data-theme="dark"] .i-sun { display: none; }
-[data-theme="dark"] .i-moon { display: block; }
 .mesh-dot { width: 16px; height: 16px; border-radius: 50%; background: conic-gradient(from 200deg, var(--m1), var(--m2), var(--m3), var(--m4), var(--m1)); box-shadow: inset 0 0 0 1px var(--glass-line); }
 .ctrl--cv { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); padding: 0 16px; text-transform: uppercase; }
 .ctrl--cv:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
@@ -252,8 +216,6 @@ html[lang="es"] .ctrl--lang [data-l="es"], html[lang="en"] .ctrl--lang [data-l="
     radial-gradient(80% 60% at 50% 28%, color-mix(in srgb, var(--m5) 80%, var(--glass-2)), transparent 70%),
     linear-gradient(160deg, color-mix(in srgb, var(--m1) 70%, var(--glass-2)), color-mix(in srgb, var(--m2) 60%, var(--glass-2)) 60%, color-mix(in srgb, var(--m4) 60%, var(--glass-2)));
 }
-/* Grafito oscuro: fondo gris medio para que el polerón negro no se pierda */
-[data-mesh="grafito"][data-theme="dark"] .hero__photo .frame { background: radial-gradient(80% 60% at 50% 30%, #6A6A6C, transparent 72%), linear-gradient(170deg, #5A5A5C, #39393B 70%); }
 .hero__photo img { object-position: 50% 100% !important; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .8s var(--ease); }
 .hero__photo:hover img { transform: scale(1.03); }
