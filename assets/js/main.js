@@ -202,6 +202,7 @@
     renderCertFilters();
     renderCerts();
     observeReveals();
+    document.dispatchEvent(new Event("portfolio:render")); // motion.js reanima lo nuevo
   }
 
   /* ------------------------------ Modales ------------------------------ */
@@ -333,12 +334,16 @@
   const bar = $("#topbar");
   const navLinks = $$(".topnav a");
   const progress = $("#progress");
-  let lastY = 0, ticking = false;
+  let lastY = 0, ticking = false, max = 1;
+  // La altura total se mide solo al cambiar el tamaño o el contenido, no en cada cuadro del scroll
+  const measure = () => { max = Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+  addEventListener("resize", measure, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
+  measure();
   function onScroll() {
     ticking = false;
     const y = scrollY;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    progress.style.transform = `scaleX(${Math.min(1, y / max)})`;
     bar.classList.toggle("is-scrolled", y > 20);
     bar.classList.toggle("is-hidden", y > 500 && y > lastY && !nav.classList.contains("is-open"));
     lastY = y;
@@ -413,4 +418,5 @@
   labelMesh();
   syncThemeColor();
   requestAnimationFrame(() => $$(".hero .reveal, .hero .mask").forEach((el) => el.classList.add("is-in")));
+  root.classList.add("ready");
 })();

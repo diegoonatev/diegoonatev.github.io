@@ -124,3 +124,13 @@ La página `Certificaciones/` se mantendrá como redirección a la nueva secció
 - Foto con fondo transparente para que combine con cualquier paleta.
 - Contraste AA verificado en todas las combinaciones; página 404 y vista previa (og.png) con el nuevo estilo.
 
+**Hecho — versión 3.1 (animaciones)**
+- Animaciones con GSAP + ScrollTrigger + SplitText, alojados en el sitio: entrada del inicio, tarjetas en cascada, títulos palabra por palabra, línea de progreso en Experiencia, parallax del fondo y de las ilustraciones, botones magnéticos.
+- Solo se anima transform/opacity/clip-path y sin scroll suavizado artificial, para que no se ponga lenta; respeta "reducir movimiento".
+- Archivos con número de versión para evitar que el navegador mezcle versiones (causa de la página en blanco tras publicar la v3.0), y respaldo que muestra el contenido si un script falla.
+
+**Hecho — versión 3.2 (fluidez)**
+- Se quitó la animación del fondo de color, que recalculaba una capa de pantalla completa en cada cuadro del scroll; el fondo ahora es una capa fija que se dibuja una sola vez.
+- La barra de progreso ya no mide la altura de la página en cada cuadro.
+- Medido con CPU limitada a 1/4: en pantalla de 1920 px el scroll pasó de ~30 a ~55 cuadros por segundo; en 1440 px de ~43 a ~58.
+
