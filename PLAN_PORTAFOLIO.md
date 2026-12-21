@@ -124,3 +124,8 @@ La página `Certificaciones/` se mantendrá como redirección a la nueva secció
 - Foto con fondo transparente para que combine con cualquier paleta.
 - Contraste AA verificado en todas las combinaciones; página 404 y vista previa (og.png) con el nuevo estilo.
 
+**Hecho — versión 3.1 (animaciones)**
+- Animaciones con GSAP + ScrollTrigger + SplitText, alojados en el sitio: entrada del inicio, tarjetas en cascada, títulos palabra por palabra, línea de progreso en Experiencia, parallax del fondo y de las ilustraciones, botones magnéticos.
+- Solo se anima transform/opacity/clip-path y sin scroll suavizado artificial, para que no se ponga lenta; respeta "reducir movimiento".
+- Archivos con número de versión para evitar que el navegador mezcle versiones (causa de la página en blanco tras publicar la v3.0), y respaldo que muestra el contenido si un script falla.
+

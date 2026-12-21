@@ -202,6 +202,7 @@
     renderCertFilters();
     renderCerts();
     observeReveals();
+    document.dispatchEvent(new Event("portfolio:render")); // motion.js reanima lo nuevo
   }
 
   /* ------------------------------ Modales ------------------------------ */
@@ -413,4 +414,5 @@
   labelMesh();
   syncThemeColor();
   requestAnimationFrame(() => $$(".hero .reveal, .hero .mask").forEach((el) => el.classList.add("is-in")));
+  root.classList.add("ready");
 })();

@@ -518,6 +518,16 @@ html[lang="es"] .ctrl--lang [data-l="es"], html[lang="en"] .ctrl--lang [data-l="
   .stats > li { padding: 16px; }
 }
 
+/* --- Animaciones GSAP (motion.js). Con .motion, GSAP controla las apariciones --- */
+html.js.motion .reveal, html.js.motion .reveal.is-in { opacity: 1; transform: none; }
+html.js.motion .reveal:not(.is-done) { transition: none; }
+html.js.motion .mask > span, html.js.motion .mask:not(.is-in) > span { transform: none; transition: none; }
+.hero__line .ch { display: inline-block; will-change: transform; }
+.card--list { position: relative; }
+.tl-progress {
+  position: absolute; left: 0; top: 22px; bottom: 22px; width: 2px; border-radius: 2px;
+  background: linear-gradient(var(--accent), var(--accent-2)); transform-origin: 50% 0; pointer-events: none;
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }

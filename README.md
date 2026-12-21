@@ -9,6 +9,8 @@ index.html                 Página única (estructura)
 404.html                   Página de error para direcciones que no existen
 assets/js/data.js          TODO el contenido (español / inglés) ← se edita aquí
 assets/js/main.js          Lógica: idioma, combinación de color, filtros, buscador, visores
+assets/js/motion.js        Animaciones (GSAP + ScrollTrigger + SplitText)
+assets/vendor/gsap/        GSAP alojado en el sitio (licencia estándar gratuita de GSAP)
 assets/css/styles.css      Diseño (colores, tipografías, animaciones)
 assets/img/                Fotos (WebP), favicon e imagen de vista previa (og.png)
 assets/certificados/       PDFs de certificados
@@ -74,3 +76,18 @@ Para activarlo, una sola vez:
 2. El panel queda en https://diegoonate.goatcounter.com.
 
 Si usas otro código, cámbialo en la etiqueta `data-goatcounter` al final de `index.html` y de `404.html`.
+
+### Después de cambiar CSS o JavaScript
+
+Los archivos se cargan con un número de versión (`styles.css?v=20261221`, `main.js?v=20261221`…)
+para que los navegadores no muestren una copia antigua guardada. Si modificas `styles.css`,
+`main.js`, `motion.js` o `data.js`, cambia ese número en `index.html` (y el de `styles.css` en `404.html`),
+por ejemplo por la fecha del día.
+
+### Animaciones
+
+Están en `assets/js/motion.js`: entrada del nombre letra a letra, foto que se destapa, tarjetas en cascada
+al hacer scroll, títulos que suben palabra por palabra, línea de progreso en Experiencia, ilustraciones de
+proyectos que flotan y botones magnéticos. Si el visitante tiene activado "reducir movimiento" en su
+sistema, o GSAP no carga, el sitio usa apariciones simples y todo el contenido sigue visible.
+
