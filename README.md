@@ -8,7 +8,7 @@ Portafolio profesional de Diego Oñate, publicado en https://diegoonatev.github.
 index.html                 Página única (estructura)
 404.html                   Página de error para direcciones que no existen
 assets/js/data.js          TODO el contenido (español / inglés) ← se edita aquí
-assets/js/main.js          Lógica: idioma, tema, filtros, buscador, visores
+assets/js/main.js          Lógica: idioma, combinación de color, filtros, buscador, visores
 assets/css/styles.css      Diseño (colores, tipografías, animaciones)
 assets/img/                Fotos (WebP), favicon e imagen de vista previa (og.png)
 assets/certificados/       PDFs de certificados
@@ -38,6 +38,18 @@ Todo se hace en `assets/js/data.js`. No hace falta tocar el HTML.
 - `pdf`: usa `null` si no tienes el archivo; aparecerá como "A solicitud".
 
 El contador de certificaciones del inicio se actualiza solo.
+
+### Cambiar la combinación de color por defecto
+
+El sitio tiene cuatro combinaciones: `grafito` (escala de grises, la que se ve por defecto), `esmeralda`, `aurora` y `ultravioleta`. Cada visitante puede
+cambiarla con el botón de color de la barra superior, y su elección queda guardada.
+Para cambiar la que se ve la primera vez, reemplaza `"grafito"` en estas dos partes de `index.html`
+(y lo mismo en `404.html`):
+
+- `<html ... data-mesh="grafito">`
+- `... ? m : "grafito";` dentro del primer `<script>`
+
+Los colores de cada combinación están en `assets/css/styles.css`, en los bloques `[data-mesh="..."]`.
 
 ### Agregar una experiencia
 

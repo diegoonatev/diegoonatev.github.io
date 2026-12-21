@@ -61,6 +61,7 @@
     $$(".modal__close").forEach((b) => b.setAttribute("aria-label", t(D.ui.close)));
     $("#pdfOpen").textContent = t(D.ui.openNew) + " ↗";
     document.title = lang === "es" ? "Diego Oñate — Ingeniería Civil Industrial" : "Diego Oñate — Industrial Engineering";
+    if (typeof labelMesh === "function") labelMesh();
 
     const m = D.meta;
     [["#liHero", m.linkedin], ["#liFoot", m.linkedin]].forEach(([s, h]) => ($(s).href = h));
@@ -292,11 +293,24 @@
     renderAll();
   });
 
-  $("#themeBtn").addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    localStorage.setItem("theme", next);
-    $('meta[name="theme-color"]').content = next === "dark" ? "#0B1210" : "#FFFFFF";
+  /* Color de la barra del navegador en móviles = color base de la malla */
+  function syncThemeColor() {
+    $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim() || "#E7E7E5";
+  }
+
+  /* Combinaciones de color de la malla */
+  const MESHES = ["grafito", "esmeralda", "aurora", "ultravioleta"];
+  function labelMesh() {
+    const b = $("#meshBtn"), name = t(D.ui.meshNames[root.dataset.mesh]);
+    b.setAttribute("aria-label", `${t(D.ui.meshLabel)} · ${name}`);
+    b.title = name;
+  }
+  $("#meshBtn").addEventListener("click", () => {
+    const next = MESHES[(MESHES.indexOf(root.dataset.mesh) + 1) % MESHES.length];
+    root.dataset.mesh = next;
+    localStorage.setItem("mesh", next);
+    labelMesh();
+    syncThemeColor();
   });
 
   const menuBtn = $("#menuBtn"), nav = $(".topnav");
@@ -334,14 +348,17 @@
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
 
-  /* Foco de luz que sigue al cursor en las tarjetas de proyecto */
-  $("#projects").addEventListener("pointermove", (e) => {
-    const card = e.target.closest(".proj");
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    card.style.setProperty("--my", `${e.clientY - r.top}px`);
-  }, { passive: true });
+  /* Luz que sigue al cursor sobre cualquier tarjeta de vidrio (solo con mouse) */
+  const GLASS = ".card, .proj, .stats > li, .tool-group, .soft__item";
+  if (matchMedia("(hover: hover)").matches) {
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest && e.target.closest(GLASS);
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
 
   /* Sección activa en el menú */
   const secObs = new IntersectionObserver((entries) => {
@@ -393,5 +410,7 @@
   $("#year").textContent = new Date().getFullYear();
   $("#yearCap").textContent = new Date().getFullYear();
   renderAll();
+  labelMesh();
+  syncThemeColor();
   requestAnimationFrame(() => $$(".hero .reveal, .hero .mask").forEach((el) => el.classList.add("is-in")));
 })();
