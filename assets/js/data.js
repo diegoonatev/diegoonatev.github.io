@@ -403,6 +403,7 @@ window.PORTFOLIO = {
     exchangeNote: { es: "Semestre de intercambio · España", en: "Exchange semester · Spain" },
     meshLabel: { es: "Cambiar combinación de color", en: "Change colour combination" },
     meshNames: {
+      grafito: { es: "Grafito", en: "Graphite" },
       esmeralda: { es: "Esmeralda", en: "Emerald" },
       aurora: { es: "Aurora", en: "Aurora" },
       ultravioleta: { es: "Ultravioleta", en: "Ultraviolet" }

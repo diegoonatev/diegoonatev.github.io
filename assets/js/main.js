@@ -306,7 +306,7 @@
   });
 
   /* Combinaciones de color de la malla */
-  const MESHES = ["esmeralda", "aurora", "ultravioleta"];
+  const MESHES = ["grafito", "esmeralda", "aurora", "ultravioleta"];
   function labelMesh() {
     const b = $("#meshBtn"), name = t(D.ui.meshNames[root.dataset.mesh]);
     b.setAttribute("aria-label", `${t(D.ui.meshLabel)} · ${name}`);

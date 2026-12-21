@@ -2,7 +2,7 @@
    Diego Oñate — Portafolio
    Dirección: bento grid · tarjetas de vidrio sobre malla de color
    ---------------------------------------------------------------------
-   - Combinaciones de color: data-mesh en <html> = esmeralda | aurora | ultravioleta
+   - Combinaciones de color: data-mesh en <html> = grafito | esmeralda | aurora | ultravioleta
      (cada una con modo claro y oscuro, ver bloque "MALLAS").
    - El "vidrio" es translucidez + borde de luz + brillo superior, SIN
      backdrop-filter: sobre una malla suave se ve igual y el scroll queda fluido.
@@ -52,6 +52,20 @@
 /* ------------------------------ MALLAS ------------------------------
    --bg: color base · --m1..--m5: manchas de color · --accent*: color de acción
    ------------------------------------------------------------------- */
+[data-mesh="grafito"] {
+  --bg: #E7E7E5; --m1: #FFFFFF; --m2: #C4C4C2; --m3: #F4F4F2; --m4: #B3B3B1; --m5: #FAFAF9;
+  --accent: #161616; --accent-ink: #FFFFFF; --accent-text: #2E2E2E; --accent-2: #8C8C8A;
+  --ink: #141414; --ink-2: #555553; --glass-line: rgba(20, 20, 20, .09);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 18px 40px -22px rgba(0, 0, 0, .3);
+  --modal: #FAFAF9; --backdrop: rgba(12, 12, 12, .55);
+}
+[data-mesh="grafito"][data-theme="dark"] {
+  --bg: #0C0C0D; --m1: #3A3A3C; --m2: #1A1A1C; --m3: #2C2C2E; --m4: #444446; --m5: #202022;
+  --accent: #F0F0EE; --accent-ink: #0C0C0D; --accent-text: #F0F0EE; --accent-2: #8E8E93;
+  --ink: #EDEDEB; --ink-2: #A9A9A7; --glass: rgba(8, 8, 9, .46); --glass-2: rgba(20, 20, 21, .82);
+  --shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 24px 48px -24px rgba(0, 0, 0, .7);
+  --modal: #161617; --bar: rgba(20, 20, 21, .9);
+}
 [data-mesh="esmeralda"] {
   --bg: #E9F4EF; --m1: #7FE3B5; --m2: #5FCBBB; --m3: #C2EC8C; --m4: #8FCBF2; --m5: #B9EED3;
   --accent: #0B7A5C; --accent-ink: #FFFFFF; --accent-text: #075A44; --accent-2: #2B8FD0;
@@ -238,6 +252,8 @@ html[lang="es"] .ctrl--lang [data-l="es"], html[lang="en"] .ctrl--lang [data-l="
     radial-gradient(80% 60% at 50% 28%, color-mix(in srgb, var(--m5) 80%, var(--glass-2)), transparent 70%),
     linear-gradient(160deg, color-mix(in srgb, var(--m1) 70%, var(--glass-2)), color-mix(in srgb, var(--m2) 60%, var(--glass-2)) 60%, color-mix(in srgb, var(--m4) 60%, var(--glass-2)));
 }
+/* Grafito oscuro: fondo gris medio para que el polerón negro no se pierda */
+[data-mesh="grafito"][data-theme="dark"] .hero__photo .frame { background: radial-gradient(80% 60% at 50% 30%, #6A6A6C, transparent 72%), linear-gradient(170deg, #5A5A5C, #39393B 70%); }
 .hero__photo img { object-position: 50% 100% !important; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .8s var(--ease); }
 .hero__photo:hover img { transform: scale(1.03); }

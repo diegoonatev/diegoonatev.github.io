@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light" data-mesh="esmeralda">
+<html lang="es" data-theme="light" data-mesh="grafito">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diego Oñate — Ingeniería Civil Industrial</title>
   <meta name="description" content="Portafolio de Diego Oñate, estudiante de último año de Ingeniería Civil Industrial (UFRO). Operaciones, control de proyectos, análisis de datos y liderazgo.">
-  <meta name="theme-color" content="#EEF6F2">
+  <meta name="theme-color" content="#E7E7E5">
   <link rel="canonical" href="https://diegoonatev.github.io/">
 
   <meta property="og:type" content="website">
@@ -46,7 +46,7 @@
       var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.dataset.theme = t;
       var m = localStorage.getItem("mesh");
-      document.documentElement.dataset.mesh = /^(esmeralda|aurora|ultravioleta)$/.test(m) ? m : "esmeralda";
+      document.documentElement.dataset.mesh = /^(grafito|esmeralda|aurora|ultravioleta)$/.test(m) ? m : "grafito";
       var l = localStorage.getItem("lang") || ((navigator.language || "es").slice(0, 2) === "es" ? "es" : "en");
       document.documentElement.lang = l;
     })();

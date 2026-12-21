@@ -41,13 +41,13 @@ El contador de certificaciones del inicio se actualiza solo.
 
 ### Cambiar la combinación de color por defecto
 
-El sitio tiene tres combinaciones: `esmeralda`, `aurora` y `ultravioleta`. Cada visitante puede
+El sitio tiene cuatro combinaciones: `grafito` (escala de grises, la que se ve por defecto), `esmeralda`, `aurora` y `ultravioleta`. Cada visitante puede
 cambiarla con el botón de color de la barra superior, y su elección queda guardada.
-Para cambiar la que se ve la primera vez, reemplaza `"esmeralda"` en estas dos partes de `index.html`
+Para cambiar la que se ve la primera vez, reemplaza `"grafito"` en estas dos partes de `index.html`
 (y lo mismo en `404.html`):
 
-- `<html ... data-mesh="esmeralda">`
-- `... ? m : "esmeralda";` dentro del primer `<script>`
+- `<html ... data-mesh="grafito">`
+- `... ? m : "grafito";` dentro del primer `<script>`
 
 Los colores de cada combinación están en `assets/css/styles.css`, en los bloques `[data-mesh="..."]`.
 
